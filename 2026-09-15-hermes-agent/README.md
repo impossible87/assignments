@@ -90,3 +90,9 @@ Hermes Agent 是 Nous Research 开源的自主 agent（MIT 许可、自托管、
 统一文字家族为 Noto Sans SC 可变字体，重建覆盖两页静态和交互文案的内嵌子集；代码使用既有 JetBrains Mono。标题、正文、标签和注释使用集中定义的文字角色。首屏改为阅读区与动态分析台，正文统一行距和内容网格。
 
 Hermes 使用可暂停、继续和直接定位的任务流转动画；缓存演示使用双请求色块比较与扫描动画，数字仍读取原演示结果。GSAP 3.15.1 内嵌于 HTML，保留版权和许可说明；字体依 SIL OFL 1.1 分发。无 CDN 请求，保留离线、主题切换与减少动态支持。
+
+## 2026-12-06 目录与正文阅读更新
+
+参考 shadcn/ui Sidebar 的分组导航结构与 Starlight 的技术文档阅读组织，使用原生 DOM 实现分组目录、独立滚动和当前位置滑动高亮，保留原有完成记录。四项长内容统一使用两列，窄屏单列；配置优先级和模型参数图改为可重排的 HTML 组件，命令与说明分开排版。引用、命令、章节与原有演示计算保持。
+
+参考：https://ui.shadcn.com/docs/components/base/sidebar 、https://starlight.astro.build/guides/authoring-content/ 。只借鉴信息组织，没有引入 React 或复制组件源码；继续支持离线和减少动态。
