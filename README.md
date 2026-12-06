@@ -7,3 +7,4 @@
 - [前缀缓存：为什么改一个字，整段就白算了](2026-09-22-prompt-caching/README.md) - [online page](https://impossible87.github.io/assignments/2026-09-22-prompt-caching/)
 - [WorkBuddy 桌面实践：让一句话成为可验收的成果](2026-12-06-workbuddy-desktop/README.md) - [online page](https://impossible87.github.io/assignments/2026-12-06-workbuddy-desktop/)
 - [Topic 3：GPT-5 / Transformer 架构可视化](2026-12-06-gpt5-transformer/README.md) - [online page](https://impossible87.github.io/assignments/2026-12-06-gpt5-transformer/)
+- [第五次实践：Tool Use 与 Agentic Memory](2026-12-06-tool-use-memory/README.md) - [online page](https://impossible87.github.io/assignments/2026-12-06-tool-use-memory/)

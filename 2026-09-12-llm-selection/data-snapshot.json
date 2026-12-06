@@ -1,0 +1,898 @@
+{
+  "asOf": "2026-12-06",
+  "usageThrough": "2026-12-05",
+  "indexVersion": "v5.0.2",
+  "models": [
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "name": "Claude Fable 5.2",
+      "company": "Anthropic",
+      "region": "intl",
+      "score": 64.77,
+      "effort": "Max, Default Fallback",
+      "aaName": "Claude Fable 5.2 (Max, Default Fallback)",
+      "aaID": "593f2d23-247b-41c9-a679-cebd225f0a9a",
+      "aaSlug": "claude-fable-5-2",
+      "ttfa": 218.889392545645,
+      "speed": 109.749926137465,
+      "context": 1000000,
+      "open": false,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "router": {
+        "pin": 8.0,
+        "pout": 40.0,
+        "cache": 0.19999999999999998,
+        "tiers": [],
+        "url": "https://openrouter.ai/anthropic/claude-fable-5.2"
+      },
+      "official": {
+        "pin": 8,
+        "pout": 40,
+        "cache": 0.2,
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+      }
+    },
+    {
+      "id": "openai/gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "company": "OpenAI",
+      "region": "intl",
+      "score": 62.19,
+      "effort": "Max",
+      "aaName": "GPT-6.2 Astra (Max)",
+      "aaID": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
+      "aaSlug": "gpt-6-2-astra",
+      "ttfa": 205.740171806514,
+      "speed": 38.3748870120854,
+      "context": 1050000,
+      "open": false,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "file",
+        "image",
+        "text"
+      ],
+      "router": {
+        "pin": 8.0,
+        "pout": 40.0,
+        "cache": 0.39999999999999997,
+        "tiers": [
+          {
+            "min": 272000,
+            "pin": 16.0,
+            "pout": 60.0,
+            "cache": 0.7999999999999999
+          }
+        ],
+        "url": "https://openrouter.ai/openai/gpt-6.2-astra"
+      },
+      "official": {
+        "pin": 8,
+        "pout": 40,
+        "cache": 0.4,
+        "tiers": [
+          {
+            "min": 272000,
+            "pin": 16,
+            "pout": 60,
+            "cache": 0.8
+          }
+        ],
+        "url": "https://developers.openai.com/api/docs/pricing"
+      }
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "company": "Google",
+      "region": "intl",
+      "score": 61.55,
+      "effort": "Xhigh",
+      "aaName": "Gemini 4 Neon (Xhigh)",
+      "aaID": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
+      "aaSlug": "gemini-4-neon",
+      "ttfa": 64.2839141886129,
+      "speed": 88.8603548323279,
+      "context": 1048576,
+      "open": false,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "router": {
+        "pin": 3.0,
+        "pout": 15.0,
+        "cache": 0.15,
+        "tiers": [],
+        "url": "https://openrouter.ai/google/gemini-4-neon"
+      },
+      "official": null
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "name": "Claude Opus 5.5",
+      "company": "Anthropic",
+      "region": "intl",
+      "score": 59.12,
+      "effort": "Max, Default Fallback",
+      "aaName": "Claude Opus 5.5 (Max, Default Fallback)",
+      "aaID": "2f3c4dc9-a450-4303-8697-0237257cf08f",
+      "aaSlug": "claude-opus-5-5",
+      "ttfa": 337.267549131508,
+      "speed": 116.200569977778,
+      "context": 1000000,
+      "open": false,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "router": {
+        "pin": 4.0,
+        "pout": 20.0,
+        "cache": 0.19999999999999998,
+        "tiers": [],
+        "url": "https://openrouter.ai/anthropic/claude-opus-5.5"
+      },
+      "official": {
+        "pin": 4,
+        "pout": 20,
+        "cache": 0.2,
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+      }
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "company": "OpenAI",
+      "region": "intl",
+      "score": 57.26,
+      "effort": "Max",
+      "aaName": "GPT-6.2 Sol (Max)",
+      "aaID": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
+      "aaSlug": "gpt-6-2-sol",
+      "ttfa": 120.895049222447,
+      "speed": 57.838188496575,
+      "context": 1050000,
+      "open": false,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "file",
+        "image",
+        "text"
+      ],
+      "router": {
+        "pin": 2.0,
+        "pout": 10.0,
+        "cache": 0.09999999999999999,
+        "tiers": [
+          {
+            "min": 272000,
+            "pin": 4.0,
+            "pout": 15.0,
+            "cache": 0.19999999999999998
+          }
+        ],
+        "url": "https://openrouter.ai/openai/gpt-6.2-sol"
+      },
+      "official": {
+        "pin": 2,
+        "pout": 10,
+        "cache": 0.1,
+        "tiers": [
+          {
+            "min": 272000,
+            "pin": 4,
+            "pout": 15,
+            "cache": 0.2
+          }
+        ],
+        "url": "https://developers.openai.com/api/docs/pricing"
+      }
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.5",
+      "name": "Claude Sonnet 5.5",
+      "company": "Anthropic",
+      "region": "intl",
+      "score": 54.73,
+      "effort": "Max, Default Fallback",
+      "aaName": "Claude Sonnet 5.5 (Max, Default Fallback)",
+      "aaID": "b171d979-5ec1-45de-b8b9-db1ee65e77ec",
+      "aaSlug": "claude-sonnet-5-5",
+      "ttfa": 242.956498327095,
+      "speed": 142.447458774488,
+      "context": 1000000,
+      "open": false,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "router": {
+        "pin": 2.0,
+        "pout": 10.0,
+        "cache": 0.09999999999999999,
+        "tiers": [],
+        "url": "https://openrouter.ai/anthropic/claude-sonnet-5.5"
+      },
+      "official": {
+        "pin": 2,
+        "pout": 10,
+        "cache": 0.1,
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+      }
+    },
+    {
+      "id": "google/gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "company": "Google",
+      "region": "intl",
+      "score": 54.07,
+      "effort": "Xhigh",
+      "aaName": "Gemini 4 Hydrogen (Xhigh)",
+      "aaID": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
+      "aaSlug": "gemini-4-hydrogen",
+      "ttfa": 43.2943757402681,
+      "speed": 164.506963648306,
+      "context": 1048576,
+      "open": false,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "router": {
+        "pin": 1.5,
+        "pout": 7.5,
+        "cache": 0.075,
+        "tiers": [],
+        "url": "https://openrouter.ai/google/gemini-4-hydrogen"
+      },
+      "official": null
+    },
+    {
+      "id": "openai/gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "company": "OpenAI",
+      "region": "intl",
+      "score": 51.39,
+      "effort": "Max",
+      "aaName": "GPT-6.1 Terra (Max)",
+      "aaID": "b0c462cf-f2d0-4126-9434-28db9502219f",
+      "aaSlug": "gpt-6-1-terra",
+      "ttfa": 232.260893064592,
+      "speed": 54.4885478265703,
+      "context": 1050000,
+      "open": false,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "file",
+        "image",
+        "text"
+      ],
+      "router": {
+        "pin": 1.0,
+        "pout": 5.0,
+        "cache": 0.049999999999999996,
+        "tiers": [
+          {
+            "min": 272000,
+            "pin": 2.0,
+            "pout": 7.5,
+            "cache": 0.09999999999999999
+          }
+        ],
+        "url": "https://openrouter.ai/openai/gpt-6.1-terra"
+      },
+      "official": {
+        "pin": 1,
+        "pout": 5,
+        "cache": 0.05,
+        "tiers": [
+          {
+            "min": 272000,
+            "pin": 2,
+            "pout": 7.5,
+            "cache": 0.1
+          }
+        ],
+        "url": "https://developers.openai.com/api/docs/pricing"
+      }
+    },
+    {
+      "id": "minimax/minimax-m4",
+      "name": "MiniMax-M4",
+      "company": "MiniMax",
+      "region": "cn",
+      "score": 46.7,
+      "effort": "默认",
+      "aaName": "MiniMax-M4",
+      "aaID": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+      "aaSlug": "minimax-m4",
+      "ttfa": 63.3231520754833,
+      "speed": 149.687733343552,
+      "context": 1000000,
+      "open": null,
+      "openConflict": true,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "router": {
+        "pin": 0.7999999999999999,
+        "pout": 3.1,
+        "cache": 0.049999999999999996,
+        "tiers": [],
+        "url": "https://openrouter.ai/minimax/minimax-m4"
+      },
+      "official": null
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "company": "Kimi",
+      "region": "cn",
+      "score": 46.55,
+      "effort": "默认",
+      "aaName": "Kimi K3.1 Pro",
+      "aaID": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
+      "aaSlug": "kimi-k3-1-pro",
+      "ttfa": 168.861430214153,
+      "speed": 31.1632877061009,
+      "context": 1048576,
+      "open": true,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "router": {
+        "pin": 0.253,
+        "pout": 8.1,
+        "cache": 0.18,
+        "tiers": [],
+        "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
+      },
+      "official": null
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "name": "Qwen4 Max",
+      "company": "Alibaba",
+      "region": "cn",
+      "score": 42.79,
+      "effort": "默认",
+      "aaName": "Qwen4 Max",
+      "aaID": "fef6625d-9097-45f6-95c0-bcaa06e3d8e1",
+      "aaSlug": "qwen4-max",
+      "ttfa": 60.135986778105,
+      "speed": 93.0362358530538,
+      "context": 1000000,
+      "open": false,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "router": {
+        "pin": 1.4249999999999998,
+        "pout": 4.2749999999999995,
+        "cache": 0.07125000000000001,
+        "tiers": [],
+        "url": "https://openrouter.ai/qwen/qwen4-max"
+      },
+      "official": null
+    },
+    {
+      "id": "z-ai/glm-5.4",
+      "name": "GLM-5.4",
+      "company": "Z AI",
+      "region": "cn",
+      "score": 41.68,
+      "effort": "Max",
+      "aaName": "GLM-5.4 (Max)",
+      "aaID": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+      "aaSlug": "glm-5-4",
+      "ttfa": 30.1988423581855,
+      "speed": 100.914909422264,
+      "context": 1048576,
+      "open": null,
+      "openConflict": true,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "router": {
+        "pin": 1.4,
+        "pout": 4.4,
+        "cache": 0.26,
+        "tiers": [],
+        "url": "https://openrouter.ai/z-ai/glm-5.4"
+      },
+      "official": null
+    },
+    {
+      "id": "anthropic/claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "company": "Anthropic",
+      "region": "intl",
+      "score": 36.54,
+      "effort": "Max",
+      "aaName": "Claude Haiku 5.5 (Max)",
+      "aaID": "7d064a11-6e78-4030-b535-cdf940615041",
+      "aaSlug": "claude-haiku-5-5",
+      "ttfa": 182.009585581323,
+      "speed": 254.327044777951,
+      "context": 1000000,
+      "open": false,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "router": {
+        "pin": 0.09999999999999999,
+        "pout": 0.5,
+        "cache": 0.01,
+        "tiers": [
+          {
+            "min": 100000,
+            "pin": 0.5,
+            "pout": 2.5,
+            "cache": 0.049999999999999996
+          }
+        ],
+        "url": "https://openrouter.ai/anthropic/claude-haiku-5.5"
+      },
+      "official": {
+        "pin": 0.1,
+        "pout": 0.5,
+        "cache": 0.01,
+        "tiers": [
+          {
+            "min": 100000,
+            "pin": 0.5,
+            "pout": 2.5,
+            "cache": 0.05
+          }
+        ],
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+      }
+    },
+    {
+      "id": "x-ai/grok-4.7",
+      "name": "Grok 4.7",
+      "company": "SpaceXAI",
+      "region": "intl",
+      "score": 35.37,
+      "effort": "Xhigh",
+      "aaName": "Grok 4.7 (Xhigh)",
+      "aaID": "59627802-1546-422c-9a65-65b61c022d36",
+      "aaSlug": "grok-4-7",
+      "ttfa": 52.9416344679248,
+      "speed": 82.7420765892345,
+      "context": 500000,
+      "open": false,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "router": {
+        "pin": 2.0,
+        "pout": 6.0,
+        "cache": 0.5,
+        "tiers": [
+          {
+            "min": 200000,
+            "pin": 4.0,
+            "pout": 12.0,
+            "cache": 1.0
+          }
+        ],
+        "url": "https://openrouter.ai/x-ai/grok-4.7"
+      },
+      "official": null
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "company": "DeepSeek",
+      "region": "cn",
+      "score": 32.4,
+      "effort": "Max",
+      "aaName": "DeepSeek V4.1 Flash 1017 (Max)",
+      "aaID": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
+      "aaSlug": "deepseek-v4-1-flash-1017",
+      "ttfa": 37.2154919082409,
+      "speed": 184.229590896731,
+      "context": 1048576,
+      "open": true,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "router": {
+        "pin": 0.02,
+        "pout": 0.19999999999999998,
+        "cache": 0.001,
+        "tiers": [],
+        "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"
+      },
+      "official": {
+        "pin": 0.15,
+        "pout": 0.6,
+        "cache": 0.003,
+        "peak": {
+          "pin": 0.3,
+          "pout": 1.2,
+          "cache": 0.006
+        },
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/"
+      }
+    },
+    {
+      "id": "openai/gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "company": "OpenAI",
+      "region": "intl",
+      "score": 27.86,
+      "effort": "Max",
+      "aaName": "GPT-6 Luna (Max)",
+      "aaID": "6fb13851-40ce-4bda-ad3f-6b38e0c5daa7",
+      "aaSlug": "gpt-6-luna",
+      "ttfa": 50.6443881159705,
+      "speed": 148.837274060962,
+      "context": 1050000,
+      "open": false,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "file",
+        "image",
+        "text"
+      ],
+      "router": {
+        "pin": 0.09999999999999999,
+        "pout": 0.5,
+        "cache": 0.01,
+        "tiers": [
+          {
+            "min": 272000,
+            "pin": 0.19999999999999998,
+            "pout": 0.75,
+            "cache": 0.02
+          }
+        ],
+        "url": "https://openrouter.ai/openai/gpt-6-luna"
+      },
+      "official": {
+        "pin": 0.1,
+        "pout": 0.5,
+        "cache": 0.01,
+        "tiers": [
+          {
+            "min": 272000,
+            "pin": 0.2,
+            "pout": 0.75,
+            "cache": 0.02
+          }
+        ],
+        "url": "https://developers.openai.com/api/docs/pricing"
+      }
+    },
+    {
+      "id": "z-ai/glm-5.3-flash",
+      "name": "GLM-5.3-Flash",
+      "company": "Z AI",
+      "region": "cn",
+      "score": 27.74,
+      "effort": "Max",
+      "aaName": "GLM-5.3-Flash (Max)",
+      "aaID": "19496b81-9f41-4214-a77a-1df803b3c5ae",
+      "aaSlug": "glm-5-3-flash",
+      "ttfa": 71.3997618616965,
+      "speed": 55.8805456766328,
+      "context": 1048576,
+      "open": true,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "router": {
+        "pin": 0.15,
+        "pout": 0.5,
+        "cache": 0.03,
+        "tiers": [],
+        "url": "https://openrouter.ai/z-ai/glm-5.3-flash"
+      },
+      "official": null
+    },
+    {
+      "id": "qwen/qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B",
+      "company": "Alibaba",
+      "region": "cn",
+      "score": 24.71,
+      "effort": "Xhigh",
+      "aaName": "Qwen4 35B A3B (Xhigh)",
+      "aaID": "ddfa876f-ec7d-4b90-8d60-24b6dde38328",
+      "aaSlug": "qwen4-35b-a3b",
+      "ttfa": 20.2978023771617,
+      "speed": 230.098705178727,
+      "context": 1048576,
+      "open": true,
+      "openConflict": false,
+      "tools": true,
+      "vision": true,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "router": {
+        "pin": 0.06,
+        "pout": 0.36,
+        "cache": 0.003,
+        "tiers": [],
+        "url": "https://openrouter.ai/qwen/qwen4-35b-a3b"
+      },
+      "official": null
+    }
+  ],
+  "usage": {
+    "day": [
+      {
+        "rank": 1,
+        "name": "DeepSeek V4.1 Flash 1017",
+        "company": "deepseek",
+        "tokens": 6870000000000.0,
+        "display": "6.87T",
+        "change": "-28%"
+      },
+      {
+        "rank": 2,
+        "name": "DeepSeek V4.1 Flash",
+        "company": "deepseek",
+        "tokens": 1540000000000.0,
+        "display": "1.54T",
+        "change": "-16%"
+      },
+      {
+        "rank": 3,
+        "name": "GLM 5.3 Flash",
+        "company": "z-ai",
+        "tokens": 1170000000000.0,
+        "display": "1.17T",
+        "change": "-26%"
+      },
+      {
+        "rank": 4,
+        "name": "Claude Opus 5.5",
+        "company": "anthropic",
+        "tokens": 1120000000000.0,
+        "display": "1.12T",
+        "change": "-8%"
+      },
+      {
+        "rank": 5,
+        "name": "Hy4 flash",
+        "company": "tencent",
+        "tokens": 812000000000.0,
+        "display": "812B",
+        "change": "-16%"
+      },
+      {
+        "rank": 6,
+        "name": "GPT-6 Luna",
+        "company": "openai",
+        "tokens": 743000000000.0,
+        "display": "743B",
+        "change": "-33%"
+      },
+      {
+        "rank": 7,
+        "name": "Nemotron 3 Ultra (free)",
+        "company": "nvidia",
+        "tokens": 694000000000.0,
+        "display": "694B",
+        "change": "+0%"
+      },
+      {
+        "rank": 8,
+        "name": "MiniMax M3.1 Flash",
+        "company": "minimax",
+        "tokens": 688000000000.0,
+        "display": "688B",
+        "change": "+15%"
+      },
+      {
+        "rank": 9,
+        "name": "Kimi K3.1 Pro",
+        "company": "moonshotai",
+        "tokens": 627000000000.0,
+        "display": "627B",
+        "change": "-21%"
+      },
+      {
+        "rank": 10,
+        "name": "Muse Spark 1.3 Contributor",
+        "company": "meta",
+        "tokens": 483000000000.0,
+        "display": "483B",
+        "change": "+1%"
+      }
+    ],
+    "month": [
+      {
+        "rank": 1,
+        "name": "DeepSeek V4.1 Flash 1017",
+        "company": "deepseek",
+        "tokens": 324000000000000.0,
+        "display": "324T",
+        "change": "+169%"
+      },
+      {
+        "rank": 2,
+        "name": "DeepSeek V4.1 Flash",
+        "company": "deepseek",
+        "tokens": 62900000000000.0,
+        "display": "62.9T",
+        "change": "-41%"
+      },
+      {
+        "rank": 3,
+        "name": "Hy4 flash",
+        "company": "tencent",
+        "tokens": 54500000000000.0,
+        "display": "54.5T",
+        "change": "new"
+      },
+      {
+        "rank": 4,
+        "name": "GLM 5.3 Flash",
+        "company": "z-ai",
+        "tokens": 51000000000000.0,
+        "display": "51T",
+        "change": "-13%"
+      },
+      {
+        "rank": 5,
+        "name": "GPT-6 Luna",
+        "company": "openai",
+        "tokens": 32900000000000.0,
+        "display": "32.9T",
+        "change": "-3%"
+      },
+      {
+        "rank": 6,
+        "name": "Claude Opus 5.5",
+        "company": "anthropic",
+        "tokens": 31000000000000.0,
+        "display": "31T",
+        "change": "+5%"
+      },
+      {
+        "rank": 7,
+        "name": "Kimi K3.1 Pro",
+        "company": "moonshotai",
+        "tokens": 18700000000000.0,
+        "display": "18.7T",
+        "change": "+266%"
+      },
+      {
+        "rank": 8,
+        "name": "MiniMax M3.1 Flash",
+        "company": "minimax",
+        "tokens": 18300000000000.0,
+        "display": "18.3T",
+        "change": "+79%"
+      },
+      {
+        "rank": 9,
+        "name": "Nemotron 3 Ultra (free)",
+        "company": "nvidia",
+        "tokens": 16700000000000.0,
+        "display": "16.7T",
+        "change": "-19%"
+      },
+      {
+        "rank": 10,
+        "name": "GLM 5.3",
+        "company": "z-ai",
+        "tokens": 16500000000000.0,
+        "display": "16.5T",
+        "change": "-15%"
+      }
+    ]
+  },
+  "efforts": [
+    {
+      "name": "Low",
+      "score": 45.6504174923967,
+      "seconds": 3.20359035665797,
+      "speed": 35.9282173362811
+    },
+    {
+      "name": "Medium",
+      "score": 57.0491302643707,
+      "seconds": 4.59405632939777,
+      "speed": 38.9302551505641
+    },
+    {
+      "name": "High",
+      "score": 60.2902482358449,
+      "seconds": 23.8832392900354,
+      "speed": 36.5180861299717
+    },
+    {
+      "name": "Xhigh",
+      "score": 61.762252739159,
+      "seconds": 60.884783924637,
+      "speed": 37.3851538116927
+    },
+    {
+      "name": "Max",
+      "score": 62.189304109902,
+      "seconds": 205.740171806514,
+      "speed": 38.3748870120854
+    }
+  ]
+}
