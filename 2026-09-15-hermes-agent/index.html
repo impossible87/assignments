@@ -948,6 +948,89 @@ th,td { padding:var(--sp-3); }
 }
 
 </style>
+<style id="reading-refinement">
+/* 2026-12-06：以学习路径、阅读层级和交互状态组织页面。 */
+:root { --sp-section:clamp(48px,6vw,80px); }
+.hero-grid { align-items:start; gap:var(--sp-6) var(--sp-7); padding-top:var(--sp-7); }
+.hero-copy { align-self:center; }
+.hero-overline { display:flex; align-items:center; gap:var(--sp-3); margin:0 0 var(--sp-5); color:var(--c-accent); font-size:var(--fs-small); font-weight:600; letter-spacing:.04em; }
+.hero-overline span { font-family:var(--font-mono); font-size:var(--fs-caption); border:1px solid var(--c-line); border-radius:var(--radius-sm); padding:3px 8px; background:var(--c-bg-alt); }
+.hero h1 { max-width:15ch; font-size:clamp(2.25rem,2rem + 1.3vw,3rem); line-height:1.25; margin-bottom:var(--sp-5); text-wrap:balance; }
+.hero-title-topic { display:block; color:var(--c-accent); font-size:var(--fs-h3); line-height:1.5; margin-bottom:var(--sp-3); }
+.hero .lead { max-width:31em; font-size:var(--fs-body); line-height:var(--lh-body); }
+.hero-cta { margin-top:var(--sp-5); }
+.hero-facts { padding-top:var(--sp-4); }
+.showcase { animation:none; padding:var(--sp-5); border-radius:var(--radius-md); border-top:3px solid var(--c-accent); }
+.showcase-head { align-items:center; padding-bottom:var(--sp-4); border-bottom:1px solid var(--c-line-soft); }
+.showcase-tag { font-size:var(--fs-caption); }
+.showcase svg { height:210px; background:var(--c-bg); border-radius:var(--radius-sm); }
+.showcase-controls { gap:0; border:1px solid var(--c-line); border-radius:var(--radius-sm); overflow:hidden; }
+.showcase-controls button { border:0; border-radius:0; border-right:1px solid var(--c-line); padding:10px 6px; min-width:0; }
+.showcase-controls button:last-child { border-right:0; }
+.showcase-controls button[aria-pressed="true"] { box-shadow:inset 0 -3px 0 var(--c-accent); }
+.showcase-controls button:hover { background:var(--c-accent-soft); }
+.showcase-desc { margin-top:var(--sp-4); min-height:3.5em; font-size:var(--fs-small); }
+.showcase-footer { border-top:1px solid var(--c-line-soft); padding-top:var(--sp-2); }
+.prefix-preview { gap:var(--sp-3); }
+.prefix-preview-row { grid-template-columns:5em minmax(0,1fr) 3.5em; gap:var(--sp-2); }
+.prefix-preview-track { height:20px; border-radius:2px; }
+.prefix-preview-value { text-align:right; color:var(--c-muted); font-family:var(--font-mono); font-size:var(--fs-caption); font-variant-numeric:tabular-nums; }
+.showcase-metrics { padding-bottom:var(--sp-3); gap:var(--sp-4); }
+.showcase-metrics dd { font-family:var(--font-mono); font-size:var(--fs-h4); line-height:var(--lh-ui); }
+.showcase-metrics > div:first-child dd { color:var(--c-accent); }
+.reading-map { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:var(--shell); margin:0 auto var(--sp-6); padding:0 clamp(var(--sp-4),4vw,var(--sp-7)); gap:var(--sp-4); }
+.reading-map a { display:grid; grid-template-columns:2rem minmax(0,1fr) auto; align-items:start; gap:var(--sp-3); border:1px solid var(--c-line); border-radius:var(--radius-sm); padding:var(--sp-4); color:var(--c-ink); background:var(--c-bg); }
+.reading-map a:hover { border-color:var(--c-accent); background:var(--c-accent-soft); }
+.reading-map .map-number { font-family:var(--font-mono); font-size:var(--fs-caption); color:var(--c-accent); padding-top:3px; }
+.reading-map strong { display:block; font-size:var(--fs-body); font-weight:600; margin-bottom:var(--sp-1); }
+.reading-map small { font-size:var(--fs-small); line-height:var(--lh-ui); }
+.reading-map .map-arrow { color:var(--c-accent); }
+.kpis { border-top:1px solid var(--c-line-soft); padding-top:var(--sp-5); }
+.shell { padding-top:var(--sp-section); }
+.content > section, .content > .band { margin-bottom:var(--sp-section); }
+.sec-head { gap:var(--sp-4); padding-bottom:var(--sp-5); }
+.sec-head .n { color:var(--c-accent); }
+.sec-lead { font-size:var(--fs-body); line-height:var(--lh-body); margin-top:var(--sp-3); }
+.rail-head { padding-bottom:var(--sp-3); border-bottom:1px solid var(--c-line); }
+.rail a { padding-top:9px; padding-bottom:9px; }
+.chapter-next { display:flex; justify-content:flex-end; align-items:center; gap:var(--sp-3); margin-top:var(--sp-6); padding:var(--sp-4) 0; border-top:1px solid var(--c-line-soft); color:var(--c-accent); font-size:var(--fs-small); }
+.chapter-next span:first-child { color:var(--c-muted); margin-right:auto; }
+.chapter-next:hover { border-top-color:var(--c-accent); }
+.rail a[aria-current="location"] { color:var(--c-accent); }
+@media (max-width:64rem) {
+  .hero-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--sp-5); }
+  .hero h1 { font-size:2.25rem; }
+  .showcase-head { align-items:flex-start; flex-wrap:wrap; gap:var(--sp-1); }
+  .showcase { padding:var(--sp-4); }
+  .reading-map { gap:var(--sp-3); }
+  .reading-map a { grid-template-columns:minmax(0,1fr) auto; gap:var(--sp-2); }
+  .reading-map .map-number { grid-column:1/-1; }
+}
+@media (max-width:48rem) {
+  .hero-grid { grid-template-columns:minmax(0,1fr); }
+  .hero h1 { max-width:18ch; }
+  .hero-title-topic { font-size:var(--fs-h4); }
+  .hero .lead { max-width:none; }
+  .showcase { max-width:none; }
+  .showcase-head { flex-wrap:nowrap; }
+  .reading-map { grid-template-columns:minmax(0,1fr); gap:var(--sp-2); }
+  .reading-map a { grid-template-columns:1.5rem minmax(0,1fr) auto; padding:var(--sp-3) var(--sp-4); }
+  .reading-map .map-number { grid-column:auto; }
+  .reading-map strong { font-size:var(--fs-small); }
+  .reading-map small { font-size:var(--fs-small); }
+  .sec-head .n { font-size:var(--fs-small); }
+  .showcase-metrics dd { font-size:var(--fs-small); }
+  .chapter-next { flex-wrap:wrap; }
+}
+@media print {
+  .hero-grid { display:block; }
+  .hero h1 { max-width:none; }
+  .hero-overline { margin-top:var(--sp-4); }
+  .reading-map,.chapter-next { display:none; }
+  .showcase { border:1px solid var(--c-line); }
+}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -978,8 +1061,8 @@ th,td { padding:var(--sp-3); }
 
 <section class="hero">
   <div class="hero-grid">
-    <div>
-      <h1>Hermes Agent 上手指南：从装好到用顺</h1>
+    <div class="hero-copy">
+      <p class="hero-overline"><span>01</span>实操手册</p><h1><span class="hero-title-topic">Hermes Agent</span>从装好，到用顺</h1>
       <p class="lead">给完全没用过的人写的一份实操手册。按顺序做完，你会得到一个装在自己机器（或服务器）上、能记住你、会自己长技能、还能从手机里指挥的 AI agent。</p>
       <div class="hero-cta">
         <a class="btn primary" href="#install">从安装开始</a>
@@ -1013,6 +1096,7 @@ th,td { padding:var(--sp-3); }
       </dl>
     </aside>
   </div>
+<nav class="reading-map" aria-label="选择学习入口"><a href="#roadmap"><span class="map-number">01</span><span><strong>先走通路线</strong><small>按七步完成第一次上手</small></span><span class="map-arrow" aria-hidden="true">↗</span></a><a href="#install"><span class="map-number">02</span><span><strong>动手安装配置</strong><small>选系统，查看对应命令</small></span><span class="map-arrow" aria-hidden="true">↗</span></a><a href="#memory"><span class="map-number">03</span><span><strong>让经验留下来</strong><small>理解记忆、技能与复用</small></span><span class="map-arrow" aria-hidden="true">↗</span></a></nav>
   <div class="kpis">
     <div class="kpi"><div class="v">60 秒</div><div class="k">官方给的安装时间（一行命令）</div></div>
     <div class="kpi"><div class="v">20+</div><div class="k">可直接选用的模型提供商</div></div>
@@ -1050,7 +1134,8 @@ th,td { padding:var(--sp-3); }
         <button class="chip" type="button" id="roadmap-reset">清空进度</button>
       </div>
       <div id="roadmap-out"></div>
-    </section>
+    <a class="chapter-next" href="#syllabus"><span>下一节</span><strong>学习路径</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="syllabus" data-nav="学习路径">
       <div class="sec-head">
@@ -1067,7 +1152,8 @@ th,td { padding:var(--sp-3); }
       </div>
       <div id="syllabus-out"></div>
       <p class="caption" style="margin-top:var(--sp-3)">文档链接全部实测可访问（2026-09-15）；官方同时提供简体中文版，表中优先给中文链接。</p>
-    </section>
+    <a class="chapter-next" href="#what"><span>下一节</span><strong>它是什么</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="what" data-nav="它是什么">
       <div class="sec-head">
@@ -1090,7 +1176,8 @@ th,td { padding:var(--sp-3); }
         <span class="kicker">它和 Claude Code / Codex 的关系</span>
         <p>同一类产品（工具调用型 agent），差别在三点：<b>跑在哪</b>（它可以常驻你的 VPS 或 serverless，从 Telegram 指挥）、<b>用哪个模型</b>（20+ 提供商随时切）、<b>会不会自己长</b>（记忆与技能是第一等公民）。<a class="cite" href="#refs">[1][8]</a></p>
       </div>
-    </section>
+    <a class="chapter-next" href="#install"><span>下一节</span><strong>安装</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="install" data-nav="安装">
       <div class="sec-head">
@@ -1154,7 +1241,8 @@ th,td { padding:var(--sp-3); }
         <summary>想换台机器、或者彻底卸载</summary>
         <div class="body">迁移用 <code>hermes backup</code>（完整备份，含凭据）或 <code>hermes profile export</code>（只导出单个 agent，<b>按设计不含凭据</b>），在新机器上 <code>hermes import</code> 恢复。卸载按系统区分：Linux 用 <code>systemctl --user disable hermes-gateway</code>，macOS 用 <code>launchctl remove ai.hermes.gateway</code>。<a class="cite" href="#refs">[2]</a></div>
       </details>
-    </section>
+    <a class="chapter-next" href="#model"><span>下一节</span><strong>配置模型</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <div class="band">
       <section id="model" data-nav="配置模型">
@@ -1236,7 +1324,8 @@ th,td { padding:var(--sp-3); }
           </svg>
         </div>
         <p class="caption" style="margin-top:var(--sp-3)">来源 <a class="cite" href="#refs">[12]</a>。新手最常见的一个错误是把 API key 写进 <code>config.yaml</code> —— 虽然有时也能跑，但机密应当只待在 <code>.env</code> 里。</p>
-      </section>
+      <a class="chapter-next" href="#firstrun"><span>下一节</span><strong>第一次对话</strong><span aria-hidden="true">→</span></a>
+</section>
     </div>
 
     <section id="firstrun" data-nav="第一次对话">
@@ -1266,7 +1355,8 @@ th,td { padding:var(--sp-3); }
         </table>
       </div>
       <p class="caption" id="cmd-count" style="margin-top:var(--sp-3)">—</p>
-    </section>
+    <a class="chapter-next" href="#cli"><span>下一节</span><strong>CLI 命令</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="cli" data-nav="CLI 命令">
       <div class="sec-head">
@@ -1309,7 +1399,8 @@ th,td { padding:var(--sp-3); }
         <span class="kicker">顺带几个常用命令</span>
         <p><code>/new</code> 开新会话、<code>/details</code> 切换工具调用细节的显示、<code>/reload</code> 重新读取 <code>.env</code>（新加的 API key 不用重启就能生效）、<code>/usage</code> 看 token 与费用面板、<code>/help</code> 展开全部命令。<a class="cite" href="#refs">[17]</a></p>
       </div>
-    </section>
+    <a class="chapter-next" href="#toolcall"><span>下一节</span><strong>工具调用实操</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="toolcall" data-nav="工具调用实操">
       <div class="sec-head">
@@ -1351,7 +1442,8 @@ th,td { padding:var(--sp-3); }
         <span class="kicker">三个常见失败原因</span>
         <p><b>① 模型不支持工具调用</b>（选了纯聊天模型）→ 换一个支持 tool calling 的模型；<b>② 工具集被关掉</b>→ 用 <code>hermes tools</code> 检查 <code>file</code> / <code>terminal</code> 是否启用；<b>③ 工作目录不对</b> → 它是在当前目录找文件，先 <code>cd</code> 到数据所在目录再启动。</p>
       </div>
-    </section>
+    <a class="chapter-next" href="#skills"><span>下一节</span><strong>技能</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="skills" data-nav="技能">
       <div class="sec-head">
@@ -1391,7 +1483,8 @@ th,td { padding:var(--sp-3); }
         </table>
       </div>
       <p class="caption" style="margin-top:var(--sp-3)">技能目录是 <code>~/.hermes/skills/</code>，兼容 agentskills.io 开放标准。<a class="cite" href="#refs">[6]</a></p>
-    </section>
+    <a class="chapter-next" href="#memory"><span>下一节</span><strong>记忆</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <div class="band">
       <section id="memory" data-nav="记忆">
@@ -1472,7 +1565,8 @@ hermes memory off       # 关掉外部提供商，回到只用内置记忆</code
 
         <h3 class="sub">⑤ 还有一层：会话检索</h3>
         <p>除了上面这些"提炼过的记忆"，所有历史会话都存在本地 SQLite 里，并用 FTS5 全文检索 + LLM 摘要做跨会话召回。所以即使某件事没被写进 MEMORY.md，它也能翻出当初的对话。<a class="cite" href="#refs">[5][8]</a></p>
-      </section>
+      <a class="chapter-next" href="#mcp"><span>下一节</span><strong>MCP</strong><span aria-hidden="true">→</span></a>
+</section>
     </div>
 
     <section id="mcp" data-nav="MCP">
@@ -1503,7 +1597,8 @@ mcp_servers:
         <p><b>按服务器过滤工具：</b>可以只暴露你真正想让 agent 看到的那些 MCP 工具，而不是把整个服务器的能力全放开。<b>从 Claude Code 迁过来：</b>你原来的 <code>~/.claude.json</code> 里的 <code>mcpServers</code> 对应 Hermes 的 <code>mcp_servers</code>，一条 <code>hermes import-agent claude-code</code> 可以把 MCP 配置连同技能和指令一起迁过来。<a class="cite" href="#refs">[9]</a></p>
       </div>
       <p class="caption">另外，MCP 子进程的环境变量是隔离的（凭据过滤），这是官方八层安全模型中的一层。<a class="cite" href="#refs">[10]</a></p>
-    </section>
+    <a class="chapter-next" href="#connectors"><span>下一节</span><strong>连接器</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="connectors" data-nav="连接器">
       <div class="sec-head">
@@ -1535,7 +1630,8 @@ mcp_servers:
         <summary>顺带一提：定时任务</summary>
         <div class="body">内置 cron 调度器，用自然语言描述任务，结果可以投递到任意已连接平台 —— 每天早报、每周巡检、夜间备份都可以无人值守跑。<a class="cite" href="#refs">[8]</a></div>
       </details>
-    </section>
+    <a class="chapter-next" href="#security"><span>下一节</span><strong>安全</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="security" data-nav="安全">
       <div class="sec-head">
@@ -1617,7 +1713,8 @@ approvals:
         <span class="kicker">三条自己给自己定的规矩</span>
         <p><b>密钥只进 .env，</b>不要贴进对话、不要提交到 Git 仓库；<b>别把两个 agent 指向同一个 Hermes 主目录</b>（会互相污染记忆，用 profile 隔离）；<b>第一次跑陌生技能或 MCP 服务器时用 <code>manual</code> 审批模式</b>，看清楚它到底要执行什么。</p>
       </div>
-    </section>
+    <a class="chapter-next" href="#caps"><span>下一节</span><strong>能力矩阵</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <div class="band">
       <section id="caps" data-nav="能力矩阵">
@@ -1643,7 +1740,8 @@ approvals:
           </table>
         </div>
         <p class="caption" id="cap-count" style="margin-top:var(--sp-3)">—</p>
-      </section>
+      <a class="chapter-next" href="#arch"><span>下一节</span><strong>架构</strong><span aria-hidden="true">→</span></a>
+</section>
     </div>
 
     <section id="arch" data-nav="架构">
@@ -1715,7 +1813,8 @@ approvals:
       <h3 class="sub">规模：它到底带了多少东西</h3>
       <div class="bars" id="scale-bars" role="img" aria-label="内置组件数量"></div>
       <p class="caption" style="margin-top:var(--sp-3)">来源 <a class="cite" href="#refs">[5]</a>。注意口径差异：架构文档写"70+ 工具、28 个工具集"，文档首页写"60+ 内置工具" —— 两个数字都来自官方，统计口径不同，引用时建议注明出处。</p>
-    </section>
+    <a class="chapter-next" href="#loop"><span>下一节</span><strong>学习循环</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="loop" data-nav="学习循环">
       <div class="sec-head">
@@ -1756,7 +1855,8 @@ approvals:
         <span class="kicker">举个例子</span>
         <p>你让它"把服务器日志按服务归类并生成周报"。<b>第一次</b>它要自己摸索日志目录、试错字段格式、确认时间区间，来回十几轮，花掉不少 token。<b>任务结束后</b>它把这一整套流程沉淀成技能。<b>第二次</b>你说同样的话，它直接调用那个技能 —— 前面那些试错不再发生。差别不在模型，而在"有没有把过程留下来"。</p>
       </div>
-    </section>
+    <a class="chapter-next" href="#deploy"><span>下一节</span><strong>部署与成本</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="deploy" data-nav="部署与成本">
       <div class="sec-head">
@@ -1786,7 +1886,8 @@ approvals:
         <div id="chart-releases" class="chart"></div>
         <p class="caption" style="margin-top:var(--sp-3)">数据来源：GitHub Releases API，2026-09-15 抓取最近 12 个正式版本。<a class="cite" href="#refs">[9][11]</a> 柱子越矮说明迭代越快，平均 4.2 天一个版本。</p>
       </div>
-    </section>
+    <a class="chapter-next" href="#limits"><span>下一节</span><strong>争议与未知</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="limits" data-nav="争议与未知">
       <div class="sec-head">
@@ -1813,7 +1914,8 @@ approvals:
         <span class="kicker">本文没有做的事</span>
         <p>这份报告是<b>文档级上手指南</b>，没有在真机上完整跑一遍给出实测截图；涉及"体感"的描述都标注了来源。真要上手，建议按第 01 节路线图自己走一遍，每步都用验收标准卡住。</p>
       </div>
-    </section>
+    <a class="chapter-next" href="#faq"><span>下一节</span><strong>常见问题</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="faq" data-nav="常见问题">
       <div class="sec-head">
@@ -1829,7 +1931,8 @@ approvals:
       <details><summary>它会不会把我不该删的东西删了？</summary><div class="body">默认 <code>smart</code> 审批模式会对危险命令拦下来问你；定时任务和无人值守入口默认是 <b>拒绝</b>而不是自动批准。要更保险可以切 <code>manual</code>（每步都问），或把终端后端换成 docker 让它只能碰容器里的东西。</div></details>
       <details><summary>记忆写满了会怎样？</summary><div class="body">不会静默丢弃。超过上限时 memory 工具直接报错，agent 需要在同一轮里自己合并或删除条目再重试 —— 设计上就是逼它保持记忆精炼。你也可以直接让它"清理一下过期记忆"。</div></details>
       <details><summary>能接到微信 / 飞书吗？</summary><div class="body">可以。官方 gateway 支持飞书 / Lark、企业微信、微信、钉钉、QQ、Telegram、Discord、Slack、WhatsApp、Signal、Teams、Matrix、邮件等，一条 <code>hermes gateway setup</code> 配置。</div></details>
-    </section>
+    <a class="chapter-next" href="#refs"><span>下一节</span><strong>参考来源</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="refs" data-nav="参考来源">
       <div class="sec-head">
@@ -3210,6 +3313,40 @@ approvals:
     preview.addEventListener('click',function(event){var b=event.target.closest('[data-preview-act]');if(b)preview.querySelectorAll('[data-preview-act]').forEach(function(el){el.setAttribute('aria-pressed',String(el===b));});});
     new MutationObserver(syncPreview).observe(document.getElementById('demo-kv'),{childList:true});
     syncPreview();
+  }
+})();
+
+</script>
+<script>
+/* 只增强导航和可读状态；原演示计算与学习进度保持原有口径。 */
+(function () {
+  'use strict';
+  var links = document.querySelectorAll('.rail a, #toc-list a');
+  function syncCurrent() {
+    links.forEach(function (link) {
+      if (link.classList.contains('active')) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  var rail = document.getElementById('rail-list');
+  if (rail) new MutationObserver(syncCurrent).observe(rail, {subtree:true, attributes:true, attributeFilter:['class']});
+  syncCurrent();
+  var preview = document.getElementById('cache-showcase');
+  if (preview) {
+    function syncValues() {
+      var source = document.querySelectorAll('#prefixmap .pm-hit');
+      preview.querySelectorAll('.prefix-preview-value').forEach(function (value, index) {
+        var fraction = source[index] ? parseFloat(source[index].style.width) : 0;
+        value.textContent = Math.round(fraction || 0) + '%';
+      });
+    }
+    var metrics = document.getElementById('demo-kv');
+    if (metrics) new MutationObserver(syncValues).observe(metrics, {childList:true});
+    // 预设会重建编辑节点，在稳定容器上处理冒泡事件。
+    document.getElementById('segs').addEventListener('input', function () {
+        preview.querySelectorAll('[data-preview-act]').forEach(function (button) { button.setAttribute('aria-pressed', 'false'); });
+    });
+    syncValues();
   }
 })();
 

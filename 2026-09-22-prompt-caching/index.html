@@ -990,6 +990,89 @@ th,td { padding:var(--sp-3); }
 }
 
 </style>
+<style id="reading-refinement">
+/* 2026-12-06：以学习路径、阅读层级和交互状态组织页面。 */
+:root { --sp-section:clamp(48px,6vw,80px); }
+.hero-grid { align-items:start; gap:var(--sp-6) var(--sp-7); padding-top:var(--sp-7); }
+.hero-copy { align-self:center; }
+.hero-overline { display:flex; align-items:center; gap:var(--sp-3); margin:0 0 var(--sp-5); color:var(--c-accent); font-size:var(--fs-small); font-weight:600; letter-spacing:.04em; }
+.hero-overline span { font-family:var(--font-mono); font-size:var(--fs-caption); border:1px solid var(--c-line); border-radius:var(--radius-sm); padding:3px 8px; background:var(--c-bg-alt); }
+.hero h1 { max-width:15ch; font-size:clamp(2.25rem,2rem + 1.3vw,3rem); line-height:1.25; margin-bottom:var(--sp-5); text-wrap:balance; }
+.hero-title-topic { display:block; color:var(--c-accent); font-size:var(--fs-h3); line-height:1.5; margin-bottom:var(--sp-3); }
+.hero .lead { max-width:31em; font-size:var(--fs-body); line-height:var(--lh-body); }
+.hero-cta { margin-top:var(--sp-5); }
+.hero-facts { padding-top:var(--sp-4); }
+.showcase { animation:none; padding:var(--sp-5); border-radius:var(--radius-md); border-top:3px solid var(--c-accent); }
+.showcase-head { align-items:center; padding-bottom:var(--sp-4); border-bottom:1px solid var(--c-line-soft); }
+.showcase-tag { font-size:var(--fs-caption); }
+.showcase svg { height:210px; background:var(--c-bg); border-radius:var(--radius-sm); }
+.showcase-controls { gap:0; border:1px solid var(--c-line); border-radius:var(--radius-sm); overflow:hidden; }
+.showcase-controls button { border:0; border-radius:0; border-right:1px solid var(--c-line); padding:10px 6px; min-width:0; }
+.showcase-controls button:last-child { border-right:0; }
+.showcase-controls button[aria-pressed="true"] { box-shadow:inset 0 -3px 0 var(--c-accent); }
+.showcase-controls button:hover { background:var(--c-accent-soft); }
+.showcase-desc { margin-top:var(--sp-4); min-height:3.5em; font-size:var(--fs-small); }
+.showcase-footer { border-top:1px solid var(--c-line-soft); padding-top:var(--sp-2); }
+.prefix-preview { gap:var(--sp-3); }
+.prefix-preview-row { grid-template-columns:5em minmax(0,1fr) 3.5em; gap:var(--sp-2); }
+.prefix-preview-track { height:20px; border-radius:2px; }
+.prefix-preview-value { text-align:right; color:var(--c-muted); font-family:var(--font-mono); font-size:var(--fs-caption); font-variant-numeric:tabular-nums; }
+.showcase-metrics { padding-bottom:var(--sp-3); gap:var(--sp-4); }
+.showcase-metrics dd { font-family:var(--font-mono); font-size:var(--fs-h4); line-height:var(--lh-ui); }
+.showcase-metrics > div:first-child dd { color:var(--c-accent); }
+.reading-map { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:var(--shell); margin:0 auto var(--sp-6); padding:0 clamp(var(--sp-4),4vw,var(--sp-7)); gap:var(--sp-4); }
+.reading-map a { display:grid; grid-template-columns:2rem minmax(0,1fr) auto; align-items:start; gap:var(--sp-3); border:1px solid var(--c-line); border-radius:var(--radius-sm); padding:var(--sp-4); color:var(--c-ink); background:var(--c-bg); }
+.reading-map a:hover { border-color:var(--c-accent); background:var(--c-accent-soft); }
+.reading-map .map-number { font-family:var(--font-mono); font-size:var(--fs-caption); color:var(--c-accent); padding-top:3px; }
+.reading-map strong { display:block; font-size:var(--fs-body); font-weight:600; margin-bottom:var(--sp-1); }
+.reading-map small { font-size:var(--fs-small); line-height:var(--lh-ui); }
+.reading-map .map-arrow { color:var(--c-accent); }
+.kpis { border-top:1px solid var(--c-line-soft); padding-top:var(--sp-5); }
+.shell { padding-top:var(--sp-section); }
+.content > section, .content > .band { margin-bottom:var(--sp-section); }
+.sec-head { gap:var(--sp-4); padding-bottom:var(--sp-5); }
+.sec-head .n { color:var(--c-accent); }
+.sec-lead { font-size:var(--fs-body); line-height:var(--lh-body); margin-top:var(--sp-3); }
+.rail-head { padding-bottom:var(--sp-3); border-bottom:1px solid var(--c-line); }
+.rail a { padding-top:9px; padding-bottom:9px; }
+.chapter-next { display:flex; justify-content:flex-end; align-items:center; gap:var(--sp-3); margin-top:var(--sp-6); padding:var(--sp-4) 0; border-top:1px solid var(--c-line-soft); color:var(--c-accent); font-size:var(--fs-small); }
+.chapter-next span:first-child { color:var(--c-muted); margin-right:auto; }
+.chapter-next:hover { border-top-color:var(--c-accent); }
+.rail a[aria-current="location"] { color:var(--c-accent); }
+@media (max-width:64rem) {
+  .hero-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--sp-5); }
+  .hero h1 { font-size:2.25rem; }
+  .showcase-head { align-items:flex-start; flex-wrap:wrap; gap:var(--sp-1); }
+  .showcase { padding:var(--sp-4); }
+  .reading-map { gap:var(--sp-3); }
+  .reading-map a { grid-template-columns:minmax(0,1fr) auto; gap:var(--sp-2); }
+  .reading-map .map-number { grid-column:1/-1; }
+}
+@media (max-width:48rem) {
+  .hero-grid { grid-template-columns:minmax(0,1fr); }
+  .hero h1 { max-width:18ch; }
+  .hero-title-topic { font-size:var(--fs-h4); }
+  .hero .lead { max-width:none; }
+  .showcase { max-width:none; }
+  .showcase-head { flex-wrap:nowrap; }
+  .reading-map { grid-template-columns:minmax(0,1fr); gap:var(--sp-2); }
+  .reading-map a { grid-template-columns:1.5rem minmax(0,1fr) auto; padding:var(--sp-3) var(--sp-4); }
+  .reading-map .map-number { grid-column:auto; }
+  .reading-map strong { font-size:var(--fs-small); }
+  .reading-map small { font-size:var(--fs-small); }
+  .sec-head .n { font-size:var(--fs-small); }
+  .showcase-metrics dd { font-size:var(--fs-small); }
+  .chapter-next { flex-wrap:wrap; }
+}
+@media print {
+  .hero-grid { display:block; }
+  .hero h1 { max-width:none; }
+  .hero-overline { margin-top:var(--sp-4); }
+  .reading-map,.chapter-next { display:none; }
+  .showcase { border:1px solid var(--c-line); }
+}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -1020,8 +1103,8 @@ th,td { padding:var(--sp-3); }
 
 <section class="hero">
   <div class="hero-grid">
-    <div>
-      <h1>前缀缓存：为什么改一个字，整段就白算了</h1>
+    <div class="hero-copy">
+      <p class="hero-overline"><span>02</span>交互讲解</p><h1><span class="hero-title-topic">Prompt Caching / Prefix</span>改一个字，<br>为什么整段白算了</h1>
       <p class="lead">同一段长提示词，只在开头改了一个字符，第二次请求的账单却回到了原价 —— 变的不是模型单价，而是缓存整段失效了。这一页讲清缓存的边界在哪、什么会让它断，以及为什么 OpenAI 与 Anthropic 的用法完全不同。</p>
       <div class="hero-cta">
         <a class="btn primary" href="#demo">直接玩交互演示</a>
@@ -1030,8 +1113,8 @@ th,td { padding:var(--sp-3); }
     </div>
     <div class="showcase" id="cache-showcase">
       <div class="showcase-head"><h2>改在哪里，就断在哪里</h2><span class="showcase-tag">与正文演示同步</span></div>
-      <div class="prefix-preview" aria-label="四段提示词的公共前缀区间示意">
-        <div class="prefix-preview-row"><span>系统指令</span><div class="prefix-preview-track"><div class="prefix-preview-fill"></div></div></div><div class="prefix-preview-row"><span>工具定义</span><div class="prefix-preview-track"><div class="prefix-preview-fill"></div></div></div><div class="prefix-preview-row"><span>参考文档</span><div class="prefix-preview-track"><div class="prefix-preview-fill"></div></div></div><div class="prefix-preview-row"><span>用户问题</span><div class="prefix-preview-track"><div class="prefix-preview-fill"></div></div></div>
+      <div class="prefix-preview" aria-label="四段提示词的公共前缀区间示意；各行百分比表示该段的公共前缀比例">
+        <div class="prefix-preview-row"><span>系统指令</span><div class="prefix-preview-track"><div class="prefix-preview-fill"></div></div><span class="prefix-preview-value" aria-hidden="true">0%</span></div><div class="prefix-preview-row"><span>工具定义</span><div class="prefix-preview-track"><div class="prefix-preview-fill"></div></div><span class="prefix-preview-value" aria-hidden="true">0%</span></div><div class="prefix-preview-row"><span>参考文档</span><div class="prefix-preview-track"><div class="prefix-preview-fill"></div></div><span class="prefix-preview-value" aria-hidden="true">0%</span></div><div class="prefix-preview-row"><span>用户问题</span><div class="prefix-preview-track"><div class="prefix-preview-fill"></div></div><span class="prefix-preview-value" aria-hidden="true">0%</span></div>
       </div>
       <div class="showcase-controls" role="group" aria-label="选择改动位置"><button type="button" data-preview-act="q" aria-pressed="false">改末尾</button><button type="button" data-preview-act="mid" aria-pressed="false">改中间</button><button type="button" data-preview-act="sys1" aria-pressed="false">改开头</button><button type="button" data-preview-act="reset" aria-pressed="true">复原</button></div>
       <p class="showcase-desc" id="preview-verdict" aria-live="polite">选择改动位置，查看正文演示的命中、费用与延迟。绿色表示公共前缀区间，灰色表示后续重算；计费命中还需按 128 token 向下取整。</p>
@@ -1048,6 +1131,7 @@ th,td { padding:var(--sp-3); }
       </dl>
     </aside>
   </div>
+<nav class="reading-map" aria-label="选择学习入口"><a href="#mechanism"><span class="map-number">01</span><span><strong>理解缓存边界</strong><small>沿着前缀看重复计算</small></span><span class="map-arrow" aria-hidden="true">↗</span></a><a href="#demo"><span class="map-number">02</span><span><strong>亲手改一个字</strong><small>同时观察命中、费用与延迟</small></span><span class="map-arrow" aria-hidden="true">↗</span></a><a href="#breaks"><span class="map-number">03</span><span><strong>排查失效原因</strong><small>从请求结构找到断点</small></span><span class="map-arrow" aria-hidden="true">↗</span></a></nav>
   <div class="kpis">
     <div class="kpi"><div class="v">1024</div><div class="k">OpenAI 最小可缓存 token 数，低于它一定不命中</div></div>
     <div class="kpi"><div class="v">128</div><div class="k">OpenAI 的命中粒度，按这个倍数递增</div></div>
@@ -1098,7 +1182,8 @@ th,td { padding:var(--sp-3); }
         </svg>
       </div>
       <p class="caption">数据来源：OpenAI 官方 cookbook Prompt Caching 201 的两个实测点（1024 token 约 7%、150k token 约 67%）。<a class="cite" href="#refs">[2]</a></p>
-    </section>
+    <a class="chapter-next" href="#mechanism"><span>下一节</span><strong>省的是哪一步</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="mechanism" data-nav="省的是哪一步">
       <div class="sec-head">
@@ -1139,7 +1224,8 @@ th,td { padding:var(--sp-3); }
       <div class="callout">
         <p>一个容易被忽略的细节：Anthropic 在读取时并不是"找稳定内容"，而是<b>逐块向前回看，找之前请求已经写入过的条目</b>。所以"把断点打在哪里"比"哪里内容稳定"更关键 —— 打得不对，回看也找不到东西。<a class="cite" href="#refs">[4]</a></p>
       </div>
-    </section>
+    <a class="chapter-next" href="#demo"><span>下一节</span><strong>交互演示</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="demo" data-nav="交互演示">
       <div class="sec-head">
@@ -1185,7 +1271,8 @@ th,td { padding:var(--sp-3); }
           </tbody>
         </table>
       </div>
-    </section>
+    <a class="chapter-next" href="#breaks"><span>下一节</span><strong>失效清单</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="breaks" data-nav="失效清单">
       <div class="sec-head">
@@ -1209,7 +1296,8 @@ th,td { padding:var(--sp-3); }
         </table>
       </div>
       <p class="caption" id="break-count" style="margin-top:var(--sp-3)">—</p>
-    </section>
+    <a class="chapter-next" href="#api"><span>下一节</span><strong>两家 API 差异</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="api" data-nav="两家 API 差异">
       <div class="sec-head">
@@ -1244,7 +1332,8 @@ th,td { padding:var(--sp-3); }
         <div class="bars" id="price-bars"></div>
         <p class="caption" style="margin-top:var(--sp-3)">OpenAI 各档折扣来自官方 cookbook 的模型对照表（本页取 gpt-4.1 / gpt-5.2 / gpt-4o / gpt-realtime 四档示例）；Anthropic 的 1.25×／2×／0.1× 来自官方定价页。<a class="cite" href="#refs">[2][5]</a></p>
       </div>
-    </section>
+    <a class="chapter-next" href="#source"><span>下一节</span><strong>反刍：源码怎么做的</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="source" data-nav="反刍：源码怎么做的">
       <div class="sec-head">
@@ -1271,7 +1360,8 @@ th,td { padding:var(--sp-3); }
       <div class="callout warn">
         <p>对照下来，上一节那份失效清单里的每一条，Hermes 都有一处对应实现：<b>时间戳别进前缀</b> → 组装顺序把它放最后一层；<b>工具顺序会失效</b> → 断点位置由构造方显式登记；<b>5 分钟太短</b> → TTL 按驱动方自动选；<b>换 id 就换桶</b> → 作用域映射到谱系根。</p>
       </div>
-    </section>
+    <a class="chapter-next" href="#refs"><span>下一节</span><strong>参考来源</strong><span aria-hidden="true">→</span></a>
+</section>
 
     <section id="refs" data-nav="参考来源">
       <div class="sec-head">
@@ -2094,6 +2184,40 @@ th,td { padding:var(--sp-3); }
     preview.addEventListener('click',function(event){var b=event.target.closest('[data-preview-act]');if(b)preview.querySelectorAll('[data-preview-act]').forEach(function(el){el.setAttribute('aria-pressed',String(el===b));});});
     new MutationObserver(syncPreview).observe(document.getElementById('demo-kv'),{childList:true});
     syncPreview();
+  }
+})();
+
+</script>
+<script>
+/* 只增强导航和可读状态；原演示计算与学习进度保持原有口径。 */
+(function () {
+  'use strict';
+  var links = document.querySelectorAll('.rail a, #toc-list a');
+  function syncCurrent() {
+    links.forEach(function (link) {
+      if (link.classList.contains('active')) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  var rail = document.getElementById('rail-list');
+  if (rail) new MutationObserver(syncCurrent).observe(rail, {subtree:true, attributes:true, attributeFilter:['class']});
+  syncCurrent();
+  var preview = document.getElementById('cache-showcase');
+  if (preview) {
+    function syncValues() {
+      var source = document.querySelectorAll('#prefixmap .pm-hit');
+      preview.querySelectorAll('.prefix-preview-value').forEach(function (value, index) {
+        var fraction = source[index] ? parseFloat(source[index].style.width) : 0;
+        value.textContent = Math.round(fraction || 0) + '%';
+      });
+    }
+    var metrics = document.getElementById('demo-kv');
+    if (metrics) new MutationObserver(syncValues).observe(metrics, {childList:true});
+    // 预设会重建编辑节点，在稳定容器上处理冒泡事件。
+    document.getElementById('segs').addEventListener('input', function () {
+        preview.querySelectorAll('[data-preview-act]').forEach(function (button) { button.setAttribute('aria-pressed', 'false'); });
+    });
+    syncValues();
   }
 })();
 
