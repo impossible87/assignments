@@ -1,5 +1,8 @@
 # 前缀缓存：为什么改一个字，整段就白算了
 
+> **山海图鉴全站版（2026-12-06）**：从[总目录](../index.html)进入本篇。当前发布页使用仓库根目录的 `assets/` 共享字体、GSAP、样式与插画；本地使用请下载完整仓库并保留相对目录，单独复制本篇 `index.html` 不包含全部资源。原路径、锚点、学习数据键和资料下载保留。下文旧版的“单文件/内嵌”描述及测试数字属于各次历史修订。
+
+
 大模型与自然语言处理 · 郑新政 · 江苏师范大学 · 2026-09-22
 
 子任务 **C · Prompt Caching / Prefix**（LMAPI 知识网页 · 第 2 次课实验）
@@ -8,7 +11,7 @@
 
 https://impossible87.github.io/assignments/2026-09-22-prompt-caching/
 
-> 打不开时请用仓库里的 `index.html` 直接打开：这是一个**自包含单文件**，样式、脚本、字体、图表数据都在文件内部，不联网也能完整显示。
+> 本地阅读：保留仓库根目录 `assets/` 及本篇目录，在完整目录中打开 `index.html`；无需外部 CDN。
 
 ## 这是什么
 
@@ -28,7 +31,7 @@ https://impossible87.github.io/assignments/2026-09-22-prompt-caching/
 
 ```text
 .
-├── index.html   # 成品页（单文件，双击即可打开）
+├── index.html   # 成品页（与根目录 assets/ 一起使用）
 ├── AGENTS.md         # 给 Agent 的规格：Task / Constraints / Data / Output 分区
 ├── prompt-log.md     # Prompt 迭代日志：规格 → 失败现象 → 改了哪条规格（含结论）
 ├── research.md       # 一手来源记录：硬数字、出处、取材通道说明
