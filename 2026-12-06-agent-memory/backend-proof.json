@@ -1,0 +1,146 @@
+{
+  "sdk": "1.26.0",
+  "checks": [
+    {
+      "name": "unconfirmed write does not persist",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "write returns a persistent ID",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "identical fact is not duplicated",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "changed fact requires explicit revision",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "project namespace is isolated",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "user preference crosses projects",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "different user sees no facts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "unrelated query injects nothing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "unconfirmed revise does not change content",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "revision preserves old source and text",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "recall uses latest content",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "cross-project ID cannot be revised",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "expired facts are not recalled",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "SQL text remains data",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "unconfirmed deletion blocked",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delete removes active note and revisions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "MCP discovers five typed tools save",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "MCP write succeeds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "MCP discovers five typed tools recall",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "new MCP process recalls previous process write",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "MCP revise increments version",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "MCP history exposes provenance",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "MCP discovers five typed tools isolated",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "MCP environment-bound project isolates data",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "MCP discovers five typed tools delete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "MCP forget removes fact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "MCP recalled deleted fact is absent",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "protocol": "2025-11-25",
+  "modelCalls": 0,
+  "remoteCalls": 0,
+  "persistedID": "b82752d81aea47cf9fc0ec803293c53f",
+  "passed": 27,
+  "failed": 0
+}

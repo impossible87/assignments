@@ -1,0 +1,15 @@
+{
+  "localVersion": "Hermes v0.23.1 / local 3b4215785882",
+  "transport": "Hermes MCPServerTask + stdio",
+  "tools": [
+    "remember",
+    "recall",
+    "revise",
+    "forget",
+    "inspect_note"
+  ],
+  "saved": true,
+  "recalled": true,
+  "modelCalls": 0,
+  "globalConfigModified": false
+}

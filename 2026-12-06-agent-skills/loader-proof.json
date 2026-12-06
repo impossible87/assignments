@@ -1,0 +1,64 @@
+{
+  "localVersion": "v0.23.1 / local 3b4215785882",
+  "isolation": "workspace-only HERMES_HOME",
+  "modelCalls": 0,
+  "cctraceCapture": false,
+  "index": {
+    "success": true,
+    "skills": [
+      {
+        "name": "course-report",
+        "description": "读取课程活动报名与到场CSV，计算总到场率并生成带来源的中文小结。用户要求课程到场统计、报名汇总或活动报告时使用。",
+        "category": null
+      }
+    ],
+    "categories": [],
+    "count": 1,
+    "hint": "Use skill_view(name) to see full content, tags, and linked files"
+  },
+  "body": {
+    "success": true,
+    "name": "course-report",
+    "description": "读取课程活动报名与到场CSV，计算总到场率并生成带来源的中文小结。用户要求课程到场统计、报名汇总或活动报告时使用。",
+    "tags": [],
+    "related_skills": [],
+    "content": "---\nname: course-report\ndescription: 读取课程活动报名与到场CSV，计算总到场率并生成带来源的中文小结。用户要求课程到场统计、报名汇总或活动报告时使用。\nlicense: MIT\n---\n\n# 课程到场统计\n\n## 何时使用\n\n用户需要从已有CSV计算报名、到场人数或总到场率。输入须含registered、attended列。\n\n## 操作\n\n1. 确定CSV路径；数据未提供时先取得实际文件。\n2. 使用terminal运行本技能scripts/summarize_attendance.py，以--input传入CSV绝对路径；不要按各行比率求平均。\n3. 若字段不合法或总报名为零，报告脚本错误并请用户修正数据，不补造人数。\n4. 用中文给出总报名、总到场、到场率和输入文件名。示例数据位于assets/attendance.csv。\n\n## 核对\n\n输出须满足：0 ≤ 总到场 ≤ 总报名；总到场率等于两项总量之比。\n需要解释口径时，读取[统计规则](references/report-rules.md)。\n此技能只读取指定CSV并向标准输出返回统计，不发送报告、不修改原文件。\n\n",
+    "path": "course-report/SKILL.md",
+    "skill_dir": "isolated-hermes-home/skills/course-report",
+    "linked_files": {
+      "references": [
+        "references/report-rules.md"
+      ],
+      "assets": [
+        "assets/attendance.csv"
+      ],
+      "scripts": [
+        "scripts/summarize_attendance.py"
+      ]
+    },
+    "usage_hint": "To view linked files, call skill_view(name, file_path) where file_path is e.g. 'references/api.md' or 'assets/config.yaml'",
+    "required_environment_variables": [],
+    "required_commands": [],
+    "missing_required_environment_variables": [],
+    "missing_credential_files": [],
+    "missing_required_commands": [],
+    "setup_needed": false,
+    "setup_skipped": false,
+    "readiness_status": "available"
+  },
+  "reference": {
+    "success": true,
+    "name": "course-report",
+    "file": "references/report-rules.md",
+    "content": "# 统计口径\n\n总到场率 = 所有行到场人数之和 / 所有行报名人数之和。\n分组规模不同时，各组到场率的算术平均不能代替总体到场率。\nregistered与attended必须是整数，且0 ≤ attended ≤ registered。\n缺失列、空表、总报名为零均应停止并报告，不能填零伪造有效比率。\n记录来源文件；演示CSV为自拟教学数据。\n\n",
+    "file_type": ".md"
+  },
+  "scriptExit": 0,
+  "scriptResult": {
+    "rows": 4,
+    "registered": 100,
+    "attended": 82,
+    "rate": 0.82,
+    "percentage": 82.0
+  }
+}

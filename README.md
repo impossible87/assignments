@@ -8,3 +8,5 @@
 - [WorkBuddy 桌面实践：让一句话成为可验收的成果](2026-12-06-workbuddy-desktop/README.md) - [online page](https://impossible87.github.io/assignments/2026-12-06-workbuddy-desktop/)
 - [Topic 3：GPT-5 / Transformer 架构可视化](2026-12-06-gpt5-transformer/README.md) - [online page](https://impossible87.github.io/assignments/2026-12-06-gpt5-transformer/)
 - [第五次实践：Tool Use 与 Agentic Memory](2026-12-06-tool-use-memory/README.md) - [online page](https://impossible87.github.io/assignments/2026-12-06-tool-use-memory/)
+- [第六次实践：Agent Skills · Hermes 技能的编写与加载](2026-12-06-agent-skills/README.md) - [online page](https://impossible87.github.io/assignments/2026-12-06-agent-skills/)
+- [第七次实践：Memory · 外挂长期记忆与 Agent 接入](2026-12-06-agent-memory/README.md) - [online page](https://impossible87.github.io/assignments/2026-12-06-agent-memory/)
