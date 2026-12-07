@@ -257,58 +257,38 @@
   }
 
   let media = null;
-  // The artwork is a short veil over normal multi-page navigation.
-  // No interception for in-page anchors, downloads, new tabs or reduced motion.
-  const veil = $('.atlas-turn-veil');
-  const veilImage = veil?.querySelector('img');
-  let turnTween = null;
-  let pendingURL = null;
-  let leaving = false;
-  function resetTurn() {
-    turnTween?.kill();
-    turnTween = null;
-    pendingURL = null;
-    leaving = false;
-    delete root.dataset.atlasArriving;
-    if (veil && window.gsap) gsap.set(veil, { xPercent: 100, x: 0, visibility: 'hidden', clearProps: 'willChange' });
-    try { sessionStorage.removeItem('atlas:arrival'); } catch (_) {}
-  }
-  if (veil && window.gsap) {
-    if (root.hasAttribute('data-atlas-arriving') && !reduced.matches) {
-      gsap.set(veil, { xPercent: 0, x: 0, visibility: 'visible', willChange: 'transform' });
-      turnTween = gsap.to(veil, { xPercent: -100, duration: .28, ease: 'power2.inOut', onComplete: resetTurn });
-    } else resetTurn();
-    document.addEventListener('click', event => {
-      const link = event.target.closest('a[href]');
-      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.hasAttribute('download') || (link.target && link.target !== '_self') || reduced.matches) return;
-      const url = new URL(link.href, location.href);
-      if (url.origin !== location.origin || !/^https?:$/.test(url.protocol) || url.pathname === location.pathname || !/\/$|\.html$/.test(url.pathname)) return;
-      if (!veilImage.complete || !veilImage.naturalWidth) return;
-      event.preventDefault();
-      pendingURL = url.href;
-      if (leaving) return;
-      leaving = true;
-      turnTween?.kill();
-      gsap.set(veil, { xPercent: 100, x: 0, visibility: 'visible', willChange: 'transform' });
-      turnTween = gsap.to(veil, { xPercent: 0, duration: .2, ease: 'power2.inOut', onComplete: () => {
-        const destination = pendingURL;
-        try { sessionStorage.setItem('atlas:arrival', JSON.stringify({ path: new URL(destination).pathname, time: Date.now() })); } catch (_) {}
-        location.assign(destination);
-        setTimeout(resetTurn, 1800);
-      } });
-    });
-    addEventListener('pageshow', event => { if (event.persisted) resetTurn(); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape' && leaving) resetTurn(); });
-    reduced.addEventListener('change', () => {
-      if (reduced.matches) { const destination = pendingURL; resetTurn(); if (destination) location.assign(destination); }
-    });
-  } else delete root.dataset.atlasArriving;
   if (window.gsap) {
     media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const motif = $('.atlas-intro-art .mountain,.illustration .mountain');
       if (motif) motifTimeline = gsap.to(motif, { y: -3, duration: 2.5, repeat: 1, yoyo: true, ease: 'sine.inOut', clearProps: 'transform' });
       return () => { motifTimeline?.kill(); motifTimeline = null; };
+    });
+    media.add('(prefers-reduced-motion: no-preference) and (pointer: fine)', () => {
+      const cover = $('.atlas-cover-stage');
+      if (!cover) return;
+      const far = $('.atlas-cover-art', cover), near = $('.atlas-cover-foreground', cover);
+      if (!far || !near) return;
+      const farX = gsap.quickTo(far, 'x', { duration: .65, ease: 'power3.out' });
+      const nearX = gsap.quickTo(near, 'x', { duration: .65, ease: 'power3.out' });
+      const nearY = gsap.quickTo(near, 'y', { duration: .65, ease: 'power3.out' });
+      let bounds = null;
+      const enter = () => { bounds = cover.getBoundingClientRect(); };
+      const move = event => {
+        if (!bounds) return;
+        const x = (event.clientX - bounds.left) / bounds.width - .5;
+        const y = (event.clientY - bounds.top) / bounds.height - .5;
+        farX(x * -6); nearX(x * 14); nearY(y * 8);
+      };
+      const leave = () => { farX(0); nearX(0); nearY(0); bounds = null; };
+      cover.addEventListener('pointerenter', enter);
+      cover.addEventListener('pointermove', move);
+      cover.addEventListener('pointerleave', leave);
+      return () => {
+        cover.removeEventListener('pointerenter', enter); cover.removeEventListener('pointermove', move); cover.removeEventListener('pointerleave', leave);
+        farX.tween.kill(); nearX.tween.kill(); nearY.tween.kill();
+        gsap.set([far, near], { clearProps: 'transform' });
+      };
     });
   }
   document.addEventListener('visibilitychange', () => {
