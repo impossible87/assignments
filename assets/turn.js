@@ -29,7 +29,7 @@
   const base = new URL(entries.some(e => e.slug && normalizedPath.endsWith('/' + e.slug + '/')) ? '../' : './', location.href);
   const urls = entries.map(entry => new URL(entry.slug ? entry.slug + (entry.slug.endsWith('.html') ? '' : '/') : './', base));
   const currentIndex = urls.findIndex(url => url.pathname === normalizedPath);
-  const bodyTarget = document.querySelector('.atlas-intro-copy,.atlas-home .hero>div,.about h1');
+  const bodyTarget = document.querySelector('.atlas-intro-copy,.atlas-home .folio,.about h1');
   let timeline = null;
   let phase = 'idle';
   let pending = null;
@@ -115,6 +115,7 @@
   }
   function direction(index) { return index === 8 || (currentIndex < 8 && index < currentIndex) ? 'back' : 'forward'; }
   function reset() {
+    skip.hidden=true;
     timeline?.kill(); timeline = null; playing=-1;movie.pause();movie.style.opacity=0;
     clearTimeout(deadline);delete veil.dataset.wait;
     phase = 'idle'; pending = null;
@@ -136,6 +137,8 @@
     document.head.append(link); warmed.add(index);
   }
   function navigate() {
+    skip.hidden=true;
+    if(pending?.index<8)try{localStorage.setItem('atlas:viewed:'+entries[pending.index].slug,'1')}catch{}
     if (!pending) {reset();return;}
     const destination = pending;
     phase = 'navigating'; movie.pause();veil.dataset.wait='';
@@ -143,11 +146,30 @@
     location.assign(destination.url.href);
     deadline = setTimeout(reset, 3500);
   }
-  function leave(index, url) {
+  const skip=document.createElement('button');
+  skip.className='skip-turn';
+  skip.textContent='跳过动画　→';
+  skip.hidden=true;
+  document.body.append(skip);
+  skip.onclick=()=>{if(phase==='leaving'){timeline.kill();navigate()}};
+  function seen(i) {
+    try {return localStorage.getItem('atlas:viewed:'+entries[i].slug)==='1'} catch {return false}
+  }
+  function leave(index, url, replay=false) {
     if (phase === 'navigating') return;
     if (phase === 'arriving') reset();
     if (phase === 'leaving') { pending={index,url}; timeline.kill(); navigate(); return; }
     pending = { index, url };
+    if(!replay && (index>=8 || seen(index))){
+      phase='leaving';
+      gsap.set(stage,{opacity:0});
+      gsap.set(veil,{visibility:'visible'});
+      paper(true);
+      sweep.playbackRate=2;
+      timeline=gsap.timeline({onComplete:navigate}).to(veil,{duration:.21});
+      return;
+    }
+    skip.hidden=false;
     setDestination(index);
     timeline?.kill();
     phase = 'leaving';
@@ -189,12 +211,19 @@
   try { arrival = JSON.parse(sessionStorage.getItem('atlas:arrival') || 'null'); } catch (_) {}
   if (arrival?.version === 2 && arrival.path === location.pathname && Date.now() - arrival.time < 12000 && !reduce.matches && root.hasAttribute('data-atlas-arriving')) arrive(arrival);
   else reset();
+  if(currentIndex>=0 && currentIndex<8 && !location.hash && !arrival && !reduce.matches && !seen(currentIndex) && !document.hidden){
+    try{localStorage.setItem('atlas:viewed:'+entries[currentIndex].slug,'1')}catch{}
+    replayScene();
+  }
+  function replayScene(){
+    leave(currentIndex,new URL(location.href),true);
+    timeline.eventCallback('onComplete',()=>{skip.hidden=true;arrive({direction:'forward'})});
+    pending=null;
+  }
   document.addEventListener('click',event=>{
     if(!event.target.closest('[data-scene-replay]'))return;
     if(phase!=='idle'||reduce.matches||currentIndex<0||currentIndex>=8)return;
-    leave(currentIndex,new URL(location.href));
-    timeline.eventCallback('onComplete',()=>arrive({direction:'forward'}));
-    pending=null;
+    replayScene();
   });
   function target(event) {
     const link = event.target.closest?.('a[href]');

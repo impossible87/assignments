@@ -1,0 +1,224 @@
+(() => {
+ const field=document.querySelector('[data-lab]');
+ const volume=Number(field?.dataset.lab);
+ if(![2,6,7,8].includes(volume))return;
+ const key='atlas:assistant:v2';
+ const seed=()=>({name:'青鸟',due:'12-16',status:'进行中',allowed:true,skill:'整理任务进度，按日期生成周报',order:'升序',log:[],snapshots:[]});
+ let data=seed(),trial=false,stored=true,backup;
+ try{const raw=localStorage.getItem(key);if(raw)data=JSON.parse(raw)}catch{stored=false}
+ const panel=document.createElement('section');
+ panel.className='record';
+ field.querySelector('.field-local').before(panel);
+ const chapters={2:'从纪要建立任务',6:'查询任务状态',7:'编写周报技能',8:'检查过期记忆'};
+ const paths={2:'2026-09-15-hermes-agent',6:'2026-12-06-tool-use-memory',7:'2026-12-06-agent-skills',8:'2026-12-06-agent-memory'};
+ panel.id='shared-lab';
+ panel.innerHTML=`<div class="library-line"><span>个人助手　/　共享实验</span><small class="save"></small></div>
+ <h3>${chapters[volume]}</h3>
+ <nav class="stages" aria-label="贯通实验">${Object.keys(paths).map((i,k)=>'<a '+(volume==i?'aria-current="step"':'')+' href="../'+paths[i]+'/#shared-lab">0'+(k+1)+'　'+['提取','查询','技能','记忆'][k]+'</a>').join('')}</nav>
+ <div class="exercise"></div>
+ <div class="ledger" aria-live="polite"></div>
+ <details><summary>实验档案与历史记录</summary><div class="history"></div>
+ <div class="actions"><button data-act="trial">试用独立示例</button><button data-act="restore">回到存档</button><button data-act="clear">清空助手档案</button></div></details>
+ <details class="bridge"><summary>导出本地项目与回放记录</summary>
+ <p>基础练习　下载并解压项目，使用 Python 3.10 或更高版本执行 <code>python lab.py</code>。打开 tasks.csv，把 T01 改为已完成再跑一次。选择生成的 result.json，比较输入和返回结果。</p>
+ <div class="actions"><button class="primary" data-act="export">下载当前实验 .zip</button><label class="pick-file">导入记录<input type="file" accept=".json,.jsonl,.md"></label></div>
+ <small>只在本页读取，最多 4 MB。请先移除密钥、私人对话和文件内容。导入不改存档。</small>
+ <details><summary>进阶练习　用真实 Agent 验证</summary>
+ <p>在独立练习目录配置好客户端与模型，再让助手「只读当前目录的 tasks.csv，查询 T01，给出依据」。调用可能产生费用。这里的权限开关只约束模拟查询和离线脚本，不会改变客户端的授权。</p>
+ <p>Hermes　按<a href="../2026-09-15-hermes-agent/">卷二</a>完成安装后，在解压目录打开 <code>hermes</code> 并提交上面的问题。退出后用 <code>hermes sessions list</code> 核对会话编号。替换下行的 SESSION_ID，导入脱敏后的 JSONL。</p>
+ <pre><code>hermes sessions export --format jsonl --session-id SESSION_ID ./run.jsonl</code></pre>
+ <p>Claude Code　按<a href="https://thevibeworks.github.io/cctrace/" target="_blank" rel="noopener">cctrace 项目说明</a>在专用测试会话记录同一问题。确认目标会话后将 SESSION_ID 替换为对应编号，导出 Markdown 摘要。</p>
+ <pre><code>cctrace export SESSION_ID --out run.md</code></pre>
+ <p>查看工具参数里是否出现目标文件，核实返回值是否包含 T01。只有模型的文字回答时，无法判定它查过表。摘要可能截短，完整内容请在原工具中核对。</p></details>
+ <div class="replay" aria-live="polite"></div></details>`;
+ const $=q=>panel.querySelector(q);
+ const safe=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+ const time=()=>new Date().toLocaleString('zh-CN',{hour12:false});
+ function save(){
+   if(!trial)try{localStorage.setItem(key,JSON.stringify(data));stored=true}catch{stored=false}
+ }
+ function log(msg,answer){
+   data.log.unshift({at:time(),msg,answer});
+   data.log.length=Math.min(data.log.length,30);save();
+ }
+ function taskRows(){
+   const rows=['T01　核对预算　'+data.due+'　'+data.status,'T02　整理反馈　12-18　待开始'];
+   rows.sort((a,b)=>a.split('　')[2].localeCompare(b.split('　')[2]));
+   return data.order==='降序'?rows.reverse():rows;
+ }
+ function query(){
+   if(data.allowed)log('lookup(T01) → '+data.status,data.status);
+   else log('查询被拒绝，无法确认现状');
+ }
+ function render(){
+   $('.save').textContent=trial?'示例副本 · 不写入存档':stored?'本机共享 · '+data.name:'无法保存 · 仅本页有效';
+   const last=data.log.find(e=>e.answer);
+   const controls={
+    2:`<p>纪要第 2 行「T01 核对预算 12-16」，第 3 行「T02 整理反馈 12-18」。日期和任务都有依据，负责人尚未提供。提取时保留已经更新的状态。</p>
+    <label>助手名称　<input maxlength="20" data-name value="${safe(data.name)}"></label><label>　T01 截止日　<select data-due><option>12-16</option><option>12-20</option></select></label><div class="actions"><button class="primary" data-act="create">提取两条待办并保存</button></div>`,
+    6:`<p>谁能告诉我预算核对完了吗？先查一次，再撤销权限重试。区分「没有权限」与「任务不存在」。</p>`,
+    7:`<p>为 task-report 写一句描述，包含任务类型和触发条件。试试把「周报」删去，再比较同一请求。</p>
+    <label>技能描述<input class="wide" maxlength="120" data-skill value="${safe(data.skill)}"></label>
+    <div class="actions"><button class="primary" data-act="skill">保存并测试「生成周报」</button></div><small>教学匹配仅检查是否含「周报」，真实触发以客户端加载和调用记录为准。</small>`,
+    8:`<p>先查询，再把 T01 改为已完成。旧记录不会自动变化。重新查询后，看这两份证据是否一致。</p>
+    <div class="actions"><button data-act="sort">周报偏好 · ${data.order} ⇅</button><button data-act="forget">忘记查询结果</button></div>`
+   };
+   $('.exercise').innerHTML=controls[volume]+([6,8].includes(volume)?`<div class="actions">
+    <button class="primary" data-act="query">重新查询 T01</button><button data-act="change">改为${data.status==='进行中'?'已完成':'进行中'}</button>
+    <button data-act="permission">${data.allowed?'撤销':'恢复'}权限</button></div>`:'');
+   if($('[data-due]'))$('[data-due]').value=data.due;
+   $('.ledger').innerHTML='<div class="evidence"><div><small>T01 · 截止 '+safe(data.due)+'</small><strong>'+safe(data.status)+'</strong></div><div><small>上次成功查询</small><strong>'+safe(last?.answer||'尚未查询')+'</strong></div></div>'+
+   '<small>'+safe(last?'查询时间 '+last.at+'　':'')+(!data.allowed?'无权限，不能确认最新状态':last&&last.answer!==data.status?'上次查询已过期':'读取权限已开启')+'</small>'+
+   '<p>'+safe(data.log[0]?.msg||'从示例任务开始，四卷共用同一份本机档案。')+'</p>';
+   $('.history').innerHTML='<p>'+safe(data.name+' · '+data.skill)+'</p><pre>'+safe(taskRows().join('\n'))+'</pre>'+data.log.map(e=>'<small>'+safe(e.at+'　'+e.msg)+'</small>').join('');
+   $('[data-act=restore]').hidden=!trial;
+   $('[data-act=trial]').hidden=trial;
+   $('[data-act=clear]').hidden=trial;
+ }
+ panel.addEventListener('click',e=>{
+   const act=e.target.dataset.act;
+   if(!act)return;
+   if(['clear','trial','restore'].includes(act))$('.replay').replaceChildren();
+   if(act==='export'){
+     if($('[data-skill]'))data.skill=$('[data-skill]').value.trim()||seed().skill;
+     if($('[data-due]'))data.due=$('[data-due]').value;
+     if($('[data-name]'))data.name=$('[data-name]').value.trim()||seed().name;
+   }
+   switch(act){
+    case 'create':data.due=$('[data-due]').value;data.name=$('[data-name]').value.trim()||'青鸟';log(data.name+' 提取了 T01、T02 · 负责人待确认');break;
+    case 'query':query();break;
+    case 'change':data.status=data.status==='进行中'?'已完成':'进行中';log('任务表已更新，历史查询保持原样');break;
+    case 'permission':data.allowed=!data.allowed;log(data.allowed?'已恢复读取权限':'已撤销读取权限');break;
+    case 'skill':data.skill=$('[data-skill]').value.trim()||seed().skill;log(!data.skill.includes('周报')?'描述没有匹配请求':!data.allowed?'命中技能，但读取被拒绝':'命中技能 · '+taskRows().join(' / '));break;
+    case 'sort':data.order=data.order==='升序'?'降序':'升序';log('排序偏好已更新为'+data.order+' · '+taskRows().join(' / '));break;
+    case 'forget':data.log=data.log.filter(x=>!x.answer);log('已清除成功查询记录，任务表与导出快照保留');break;
+    case 'trial':backup=data;trial=true;data=seed();break;
+    case 'restore':trial=false;data=backup;if(stored)refresh();break;
+    case 'clear':if(!confirm('清空四篇共用的助手、任务、技能、查询记录和导出快照？原有独立笔记不受影响。'))return;data=seed();save();break;
+    case 'export':download();break;
+   }
+   render();
+ });
+ function refresh(){
+   if(trial)return;
+   try{data=JSON.parse(localStorage.getItem(key))||seed();render()}catch{stored=false}
+ }
+ addEventListener('storage',e=>{if(e.key===key)refresh()});
+ addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+ render();
+
+ // Small UTF-8 stored ZIP. Only fixed filenames from the exercise are written.
+ function archive(files){
+   const enc=new TextEncoder(),body=[],directory=[];
+   const ints=(size,values)=>{
+     const bytes=new Uint8Array(values.length*size),v=new DataView(bytes.buffer);
+     values.forEach((x,i)=>v[size===2?'setUint16':'setUint32'](size*i,x,true));return bytes;
+   };
+   const u16=(...v)=>ints(2,v),u32=(...v)=>ints(4,v);
+   let pos=0;
+   for(const [path,content] of Object.entries(files)){
+     const name=enc.encode(path),bytes=enc.encode(content);
+     let crc=-1;
+     for(const byte of bytes){crc^=byte;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+     const header=[u16(20,2048,0,0,33),u32(~crc,bytes.length,bytes.length),u16(name.length,0)];
+     body.push(u32(0x04034b50),...header,name,bytes);
+     directory.push(u32(0x02014b50),u16(20),...header,u16(0,0,0),u32(0,pos),name);
+     pos+=30+name.length+bytes.length;
+   }
+   const count=Object.keys(files).length;
+   return new Blob([...body,...directory,u32(0x06054b50),u16(0,0,count,count),u32(directory.reduce((s,a)=>s+a.length,0),pos),u16(0)],{type:'application/zip'});
+ }
+ function download(){
+   const id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
+   const config={schema:1,id,volume,due:data.due,name:data.name,order:data.order,allowed:data.allowed,status:data.status,skill:data.skill};
+   const zip=archive({
+    'experiment.json':JSON.stringify(config,null,2),
+    'tasks.csv':'id,title,date,status\nT01,核对预算,'+data.due+','+data.status+'\nT02,整理反馈,12-18,待开始\n',
+    'task-report/SKILL.md':'---\nname: task-report\ndescription: '+JSON.stringify(data.skill)+'\n---\n读取用户指定的 tasks.csv，按偏好排序，依据 references/format.md 输出。不确定时标注待确认。',
+    'task-report/references/format.md':'每行按任务编号、日期、状态排列。\n',
+    'README.md':'运行 python lab.py 后，把 result.json 导回网页。可先修改 tasks.csv 测试输入差异。实验不调用模型。请勿向项目添加密钥。',
+    'lab.py':`import csv, json
+from pathlib import Path
+
+base = Path(__file__).resolve().parent
+config = json.loads((base / "experiment.json").read_text(encoding="utf-8"))
+with (base / "tasks.csv").open(encoding="utf-8-sig", newline="") as f:
+    rows = list(csv.DictReader(f))
+rows.sort(key=lambda r: r["date"], reverse=config["order"] == "降序")
+skill = (base / "task-report/SKILL.md").read_text(encoding="utf-8")
+ok = "name: task-report" in skill and "description:" in skill and (base / "task-report/references/format.md").is_file()
+answer = next((r["status"] for r in rows if r["id"] == "T01"), "没有这条记录") if config["allowed"] else "无权限"
+result = dict(schema=1, id=config["id"], source="python", answer=answer,
+              steps=["检查技能结构：" + ("通过" if ok else "未通过"), "查询 T01：" + answer,
+                     "报告顺序：" + ", ".join(r["id"] for r in rows) if config["allowed"] else "不生成报告"])
+(base / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+print(*result["steps"], sep=chr(10))
+`});
+   data.snapshots.unshift(config);data.snapshots.length=Math.min(data.snapshots.length,10);save();
+   const a=document.createElement('a');a.href=URL.createObjectURL(zip);a.download='atlas-'+id+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+   $('.replay').textContent='已导出 '+id+'。保留最近 10 份导出快照。';
+ }
+ const view=$('.replay');
+ function readRecord(name,raw){
+   const steps=[];
+   if(/\.json$/i.test(name)){
+     const record=JSON.parse(raw);
+     if(record.schema!==1||record.source!=='python'||typeof record.answer!=='string'||typeof record.id!=='string'||!Array.isArray(record.steps)||!record.steps.every(s=>typeof s==='string'))throw Error();
+     const src=data.snapshots.find(x=>x.id===record.id);
+     const expected=src?.allowed?src.status:'无权限';
+     return ['离线 Python',src?'导出时预期「'+expected+'」 → 本地「'+record.answer+'」'+(expected===record.answer?' · 一致':' · 结果不同，请检查任务表与权限'):'未找到原快照，仅展示本地结果',record.steps];
+   }
+   if(/\.md$/i.test(name)){
+     let turn='';
+     raw.split(/\r?\n/).forEach((line,i)=>{
+       if(/^### turn \d+/.test(line))turn=line.slice(4,32);
+       const m=line.match(/^- ([^(]{1,80})\((.*?)\)(?: -> (.*))?$/);
+       if(turn&&m)steps.push('行 '+(i+1)+' · '+turn+' · '+m[1]+'('+m[2]+') → '+(m[3]||'缺少结果'));
+     });
+     if(!turn)throw Error();
+     return ['Claude Code · cctrace','Markdown 摘要可能截短，请按行号回到原文核实。',steps];
+   }
+   if(!/\.jsonl$/i.test(name))throw Error();
+   const lines=raw.split(/\r?\n/).filter(l=>l.trim());
+   let recognized=false;
+   lines.forEach((line,i)=>{
+     const obj=JSON.parse(line),messages=obj.messages||[obj];
+     if(!Array.isArray(messages))throw Error();
+     const results=new Map(messages.filter(m=>m.role==='tool'&&m.tool_call_id).map(m=>[m.tool_call_id,m.content]));
+     messages.forEach((m,j)=>{
+       if(m.role)recognized=true;
+       const calls=typeof m.tool_calls==='string'?JSON.parse(m.tool_calls||'[]'):m.tool_calls;
+       if(!Array.isArray(calls))return;
+       for(const call of calls){
+         const tool=call.function||call;
+         const value=results.get(call.id);
+         steps.push('记录 '+(i+1)+' · 消息 '+(j+1)+' · '+(tool.name||'未知工具')+' '+JSON.stringify(tool.arguments||{}).slice(0,200)+' → '+(value==null?'缺少结果':JSON.stringify(value).slice(0,320)));
+       }
+     });
+   });
+   if(!recognized)throw Error();
+   return ['Hermes · JSONL','按调用编号匹配同一会话的返回值。显示内容已限长。',steps];
+ }
+ $('.pick-file input').onchange=async e=>{
+   const file=e.target.files[0];if(!file)return;
+   e.target.value='';
+   if(file.size>4194304){view.textContent='文件超过 4 MB，请只导出单次练习。';return}
+   try{
+     const [title,desc,steps]=readRecord(file.name,(await file.text()).replace(/^\uFEFF/,''));
+     view.innerHTML='<h4>'+safe(title)+'</h4><p>'+safe(desc)+'</p>';
+     if(!/\.json$/i.test(file.name)){
+       const previous=data.log.find(x=>x.answer);
+       view.insertAdjacentHTML('beforeend','<div class="evidence"><div><small>网页最近查询 · T01</small><strong>'+safe(previous?.answer||'尚未查询')+'</strong></div><div><small>导入记录 · 可识别调用</small><strong>'+ (steps.length?steps.length+' 条':'缺少记录')+'</strong></div></div><small>以下是导入记录的摘要，请对照任务编号和原文件逐步核实。</small>');
+     }
+     if(!steps.length){view.append('缺少可识别的工具记录，无法判断是否调用。');return}
+     let i=0;
+     view.insertAdjacentHTML('beforeend','<div class="actions"><button>上一步</button><span></span><button>下一步</button></div><pre></pre>');
+     function display(){
+       view.querySelector('span').textContent=(i+1)+' / '+steps.length;
+       view.querySelector('pre').textContent=steps[i].slice(0,1500);
+       view.querySelectorAll('button').forEach((b,k)=>{b.disabled=k?i===steps.length-1:i===0;b.onclick=()=>{i+=k?1:-1;display()}});
+     }
+     display();
+   }catch{view.textContent='无法识别该记录。请选择本项目 result.json、Hermes JSONL 或 cctrace 导出的 Markdown。'}
+ };
+})();

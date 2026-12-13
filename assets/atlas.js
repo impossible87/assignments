@@ -231,31 +231,6 @@
     });
   });
 
-  const topicData = $('#atlas-topic-data');
-  if (topicData) {
-    const topics = JSON.parse(topicData.textContent);
-    function previewTopic(index) {
-      const topic = topics[index];
-      $$('.topic').forEach((link, i) => link.classList.toggle('is-preview', i === index));
-      $('#feature-no').textContent = '选读 / ' + topic[1];
-      $('#feature-title').textContent = topic[2];
-      $('#feature-desc').textContent = topic[4];
-      $('#enter').href = topic[0] + '/';
-      const preview = $('.atlas-home-motif');
-      const template = $('#atlas-motif-' + index);
-      if (preview && template) {
-        preview.replaceChildren(template.content.cloneNode(true));
-        $('.atlas-cover-stage').classList.add('has-preview');
-        document.body.dataset.atlasTopic = topic[0];
-      }
-      if (!reduced.matches && window.gsap) gsap.fromTo('.featured', { opacity: .65, y: 4 }, { opacity: 1, y: 0, duration: .22, overwrite: true, clearProps: 'transform,opacity' });
-    }
-    $$('.topic').forEach((link, index) => {
-      link.addEventListener('mouseenter', () => previewTopic(index));
-      link.addEventListener('focus', () => previewTopic(index));
-    });
-  }
-
   let media = null;
   if (window.gsap) {
     media = gsap.matchMedia();
@@ -263,32 +238,6 @@
       const motif = $('.atlas-intro-art .mountain,.illustration .mountain');
       if (motif) motifTimeline = gsap.to(motif, { y: -3, duration: 2.5, repeat: 1, yoyo: true, ease: 'sine.inOut', clearProps: 'transform' });
       return () => { motifTimeline?.kill(); motifTimeline = null; };
-    });
-    media.add('(prefers-reduced-motion: no-preference) and (pointer: fine)', () => {
-      const cover = $('.atlas-cover-stage');
-      if (!cover) return;
-      const far = $('.atlas-cover-art', cover), near = $('.atlas-cover-foreground', cover);
-      if (!far || !near) return;
-      const farX = gsap.quickTo(far, 'x', { duration: .65, ease: 'power3.out' });
-      const nearX = gsap.quickTo(near, 'x', { duration: .65, ease: 'power3.out' });
-      const nearY = gsap.quickTo(near, 'y', { duration: .65, ease: 'power3.out' });
-      let bounds = null;
-      const enter = () => { bounds = cover.getBoundingClientRect(); };
-      const move = event => {
-        if (!bounds) return;
-        const x = (event.clientX - bounds.left) / bounds.width - .5;
-        const y = (event.clientY - bounds.top) / bounds.height - .5;
-        farX(x * -6); nearX(x * 14); nearY(y * 8);
-      };
-      const leave = () => { farX(0); nearX(0); nearY(0); bounds = null; };
-      cover.addEventListener('pointerenter', enter);
-      cover.addEventListener('pointermove', move);
-      cover.addEventListener('pointerleave', leave);
-      return () => {
-        cover.removeEventListener('pointerenter', enter); cover.removeEventListener('pointermove', move); cover.removeEventListener('pointerleave', leave);
-        farX.tween.kill(); nearX.tween.kill(); nearY.tween.kill();
-        gsap.set([far, near], { clearProps: 'transform' });
-      };
     });
   }
   document.addEventListener('visibilitychange', () => {

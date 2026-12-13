@@ -23,12 +23,6 @@
  if(num===4)options(['原始周报','修改期限'],i=>{
    show('<details open><summary>T01　核对预算　'+(i?'<s>12-16</s> → 12-20':'12-16')+'</summary>tasks.csv 第 2 行 · 进行中，纪要记录为 12-16。</details><details><summary>T02　整理反馈　12-18</summary>tasks.csv 第 3 行 · 待开始，未修改。</details>');
  });
- if(num===5)options(['我','读','书'],i=>{
-   const x=[[1,0],[0,1],[1,1]].map(([a,b],j)=>[a+Math.sin(j),b+Math.cos(j)]);
-   const e=x.map(([a,b],j)=>j>i?0:Math.exp((a*x[i][0]+b*x[i][1])/Math.SQRT2));
-   const sum=e.reduce((a,b)=>a+b);
-   show(e.map((v,j)=>bar('我读书'[j],v/sum,j>i?'遮蔽':(v/sum).toFixed(3))).join(''));
- });
  if(num===6){
    ui.innerHTML='<label>任务编号 <input value="T01" maxlength="12"></label><button type="button">查询</button>';
    const run=()=>{const id=ui.querySelector('input').value.trim().toUpperCase();const status=id==='T01'?'进行中':id==='T02'?'待开始':null;
