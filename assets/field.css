@@ -116,3 +116,10 @@ html .atlas-sidebar a[data-atlas-target]{grid-template-columns:22px 1fr}
 @media(prefers-reduced-motion:reduce),(max-height:680px){html .atlas-sidebar button.chapter-print{display:none}}
 @media(max-width:460px){#cache-showcase .atlas-top{flex-wrap:wrap;gap:8px}}
 @media(max-height:590px) and (min-width:701px){html .atlas-turn-veil[data-book] .atlas-turn-panorama{height:36vh}}
+.atlas-living-scene{opacity:0;transition:opacity .17s ease-out}
+html[data-atlas-arriving] .atlas-turn-stage{opacity:0}
+.atlas-turn-veil[data-wait]:after{content:'';position:absolute;left:44%;width:12%;height:2px;top:50%;background:var(--c-accent);opacity:0;animation:turn-wait 1.1s ease-in-out .22s infinite alternate}
+@keyframes turn-wait{from{opacity:0;transform:scaleX(.06)}to{opacity:.6;transform:scaleX(1)}}
+.atlas-turn-veil .atlas-turn-paintings{clip-path:none}
+.paper-shutter{position:absolute;left:0;right:0;height:50.2%;background:var(--c-bg);pointer-events:none}
+.paper-shutter.top{top:0}.paper-shutter.bottom{bottom:0}
