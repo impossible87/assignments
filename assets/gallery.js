@@ -6,24 +6,27 @@
  const foreground=document.querySelector('.atlas-cover-foreground');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let active=0,timer,selected;
- const preview=document.createElement('video');
- preview.playsInline=true;preview.muted=true;preview.loop=true;
- preview.setAttribute('aria-hidden','true');
+ const preview=document.querySelector('.atlas-living-scene');
+ const stage=preview?.parentElement;
  function stop(){
    clearTimeout(timer);
    selected=null;
+   if(!preview || !catalog.contains(preview))return;
    preview.pause();
+   preview.loop=false;
    preview.style.opacity=0;
-   preview.remove();
+   stage.append(preview);
  }
  function animate(el,i){
-   if(reduced.matches||navigator.connection?.saveData||selected===el)return;
+   if(!preview||reduced.matches||navigator.connection?.saveData||selected===el||window.AtlasTurn.snapshot().phase!=='idle')return;
    stop();
    selected=el;
    timer=setTimeout(()=>{
      const box=el.querySelector('.gallery-landscape');
      box.insertBefore(preview,box.lastElementChild);
-     preview.src=new URL('motion-'+(i+1)+'.mp4',cover.src).href;
+     preview.loop=true;
+     const src=new URL('motion-'+(i+1)+'.mp4',cover.src).href;
+     if(preview.src!==src)preview.src=src;
      preview.play().then(()=>{if(selected===el)preview.style.opacity=1}).catch(()=>{});
    },270);
  }
