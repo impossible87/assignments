@@ -1,0 +1,38 @@
+html .atlas-document section h2{font:600 var(--fs-h2)/1.42 var(--font-body)!important;letter-spacing:.01em!important}
+html .atlas-document section h3{font:600 var(--fs-h3)/1.5 var(--font-body)!important}
+html .atlas-document a.cite{font:500 .74em/1 var(--font-body)!important;vertical-align:super}
+html .atlas-document .field{padding-block:36px!important;max-width:100%;color:var(--c-ink);overflow-wrap:anywhere}
+.field figure{margin:0 0 28px;position:relative}
+.field figure img{display:block;width:100%;height:clamp(200px,24vw,336px);object-fit:cover;object-position:55% 53%;border-radius:var(--radius-md)}
+.field figcaption{position:absolute;bottom:14px;left:14px;background:var(--c-bg);padding:6px 14px;font:500 13px/1.6 var(--font-body);letter-spacing:.12em;color:var(--c-ink)}
+html .atlas-document .field p{font:400 var(--fs-body)/1.9 var(--font-body)!important;margin:16px 0!important;max-width:44em}
+.field-demo{margin:30px 0;background:var(--c-bg-alt);border-block:1px solid var(--c-line);padding:clamp(16px,3vw,32px)}
+.field-ui,.field-local,.field-route,.edition-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.field-ui label{display:flex;gap:14px;align-items:center;flex-wrap:wrap;max-width:100%}
+.field-ui input{max-width:100%;accent-color:var(--c-accent)}
+.field-ui :is(input:not([type=range]),select,button),.edition-controls button,.field-local a{border:1px solid var(--c-line-strong)!important;background:var(--c-bg)!important;color:var(--c-accent)!important;border-radius:4px!important;font:500 15px/1.6 var(--font-body)!important;padding:9px 15px!important;cursor:pointer}
+.field-ui button:is([aria-pressed=true],:hover),.edition-controls button,.field-local a{background:var(--c-accent)!important;color:var(--c-bg)!important;text-decoration:none!important}
+.field-output{margin-top:22px;line-height:1.9;font:500 16px/1.9 var(--font-body);font-variant-numeric:tabular-nums}
+.field-bar{display:grid;grid-template-columns:82px 1fr 65px;align-items:center;gap:14px;margin:10px 0}
+.field-bar meter{width:100%;height:20px;accent-color:var(--c-accent)}
+.field-bar meter::-webkit-meter-optimum-value{background:var(--c-accent)}
+.field-strip{display:flex;gap:6px;margin-bottom:12px}.field-strip span{padding:10px;background:var(--c-bg)}.field-strip .hit{background:var(--c-accent);color:var(--c-bg)}
+.field-local{justify-content:space-between;margin-top:32px}.field-local h3{margin:0!important}
+.field details{border-block-start:1px solid var(--c-line);padding:14px 0}.field summary{cursor:pointer;color:var(--c-accent);font-weight:500}
+.field-route{padding:20px 0;border-block:1px solid var(--c-line);margin:26px 0;gap:14px 26px;font:500 15px/1.6 var(--font-body)}
+.field-route a{color:var(--c-accent)!important}.field-route a:before{content:'↗ ';color:var(--c-warn)}
+.edition-controls{margin:20px 0;font:500 14px/1.6 var(--font-body)}
+html .atlas-home-content .catalog a.topic{display:grid;grid-template-columns:clamp(76px,9vw,144px) 28px 1fr auto;align-items:center;gap:16px}
+.field-thumb{width:100%;height:76px;object-fit:cover;border-radius:4px}
+.atlas-turn-paintings .ink-lines{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;pointer-events:none;--gold:#fff0bb;--glow:#87431c;filter:drop-shadow(0 1px 3px var(--glow))}
+.atlas-turn-paintings .ink-lines circle{fill:var(--gold)}
+.atlas-turn-veil[data-book] .atlas-turn-scene-front{display:none}
+.atlas-turn-veil[data-book] .atlas-turn-scene-back img{object-position:var(--turn-framing) 50%!important;opacity:1!important}
+@media(max-width:700px){html .atlas-home-content .catalog a.topic{grid-template-columns:74px 1fr auto;gap:12px}.catalog .topic .no{display:none}.field-thumb{height:68px}.field-bar{gap:6px;grid-template-columns:74px 1fr 58px}.field-route{gap:10px 16px}.field-route b{width:100%}.field-ui button{flex:auto}.field figcaption{font-size:12px}.field-demo{margin-inline:0}}
+
+.edition-controls{padding:0 clamp(14px,2vw,24px);gap:12px 18px}
+.edition-controls label{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.edition-controls input{accent-color:var(--c-accent);max-width:100%}
+#model-pair{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+#model-pair div{border-left:2px solid var(--c-accent);padding:4px 10px}
+#chart-scatter .chosen-caption{fill:var(--c-accent);stroke:var(--c-bg);stroke-width:4px;paint-order:stroke;font:600 13px var(--font-body);pointer-events:none}

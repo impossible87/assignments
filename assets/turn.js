@@ -43,7 +43,51 @@
     const bend = Math.sin(p * Math.PI) * .055;
     aperture.setAttribute('d', `M0 ${top} C.24 ${top+bend} .76 ${top-bend} 1 ${top} L1 ${bottom} C.76 ${bottom-bend} .24 ${bottom+bend} 0 ${bottom} Z`);
   }
+  const fallback = image.src;
+  const art = i => new URL('volume-'+(i+1)+'.webp',fallback).href;
+  const layer = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  layer.setAttribute('viewBox','0 0 1000 360');
+  layer.setAttribute('preserveAspectRatio','xMidYMid slice');
+  layer.setAttribute('class','ink-lines');
+  $('.atlas-turn-paintings').append(layer);
+  const routes=[
+    ['M245 156L390 104L474 161L586 88L710 142L809 65'],
+    ['M280 300Q330 250 488 256T630 201Q504 181 636 142L780 83'],
+    ['M460 228Q550 180 620 225T962 162'],
+    ['M316 117h228v158H316Z','M359 96h228v158H359Z','M402 75h228v158H402Z'],
+    Array.from({length:10},(_,j)=>'M'+(516+260*Math.cos(j*.628))+' '+(180+130*Math.sin(j*.628))+'L516 180'),
+    ['M255 203 Q479 145 741 201','M741 219 Q479 307 255 219'],
+    Array.from({length:13},(_,j)=>'M'+(345+j*24)+' 111l-22 145'),
+    ['M567 82 Q545 163 596 223T693 322']
+  ];
+  function draw(i) {
+    layer.innerHTML='';
+    if(i>=8){delete veil.dataset.book;image.src=fallback;return}
+    veil.dataset.book=i;
+    image.onerror=()=>{image.onerror=null;image.src=fallback;if(phase==='leaving')navigate()};
+    image.src=art(i);
+    layer.innerHTML=routes[i].map(d=>'<path d="'+d+'"/>').join('');
+    if(i===0||i===1)layer.innerHTML+=(i===0?[[245,156],[390,104],[474,161],[586,88],[710,142],[809,65]]:[[280,300],[488,256],[630,201],[780,83]]).map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="5"/>').join('');
+    if(i===7)layer.innerHTML+='<circle cx="567" cy="82" r="9"/>';
+  }
+  function story(i,tl){
+    if(i>=8)return;
+    const marks=layer.querySelectorAll('path'),lights=layer.querySelectorAll('circle');
+    const times=[.08,.13,0,.09,.018,.32,.03,0];
+    marks.forEach((path,j)=>{
+      const len=path.getTotalLength();
+      tl.fromTo(path,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:i===5?.34:.56,ease:'power2.inOut'},.33+j*times[i]);
+    });
+    if(lights.length)tl.fromTo(lights,{scale:0,transformOrigin:'center'},{scale:1,stagger:.095,duration:.24,ease:'back.out(2)'},.32);
+    if(i===2)tl.fromTo(backPlane,{clipPath:'inset(0 56% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.67},.32);
+    if(i===3)tl.from(marks,{y:-55,x:j=>55-j*55,stagger:.09,duration:.46},.36);
+    if(i===4)tl.fromTo(layer,{scale:1.3,transformOrigin:'50% 50%'},{scale:1,duration:.7},.33);
+    if(i===7)tl.to(backPlane,{opacity:.46,duration:.35,yoyo:true,repeat:1},.38);
+    tl.to(layer,{opacity:.9,duration:.16},1.04);
+  }
+
   function setDestination(index) {
+    gsap.set([layer,backPlane],{clearProps:"clipPath,opacity,transform"});draw(index);
     const entry = entries[index];
     if (!entry) return;
     heading.textContent = entry.title;
@@ -53,7 +97,7 @@
     const template = $(`[data-turn-motif="${index < 8 ? index : 0}"]`);
     if (template) $('.atlas-turn-glyph').replaceChildren(template.content.cloneNode(true));
     veil.style.setProperty('--turn-accent', entry[root.dataset.theme === 'dark' ? 'dark' : 'light']);
-    veil.style.setProperty('--turn-framing', (index < 8 ? 28 + index * 6 : 50) + '%');
+    veil.style.setProperty('--turn-framing', (index < 8 ? [64,58,50,52,51,53,53,59][index] : 50) + '%');
   }
   function direction(index) { return index === 8 || (currentIndex < 8 && index < currentIndex) ? 'back' : 'forward'; }
   function reset() {
@@ -70,6 +114,7 @@
   }
   function warm(index) {
     if (reduce.matches || navigator.connection?.saveData || warmed.has(index) || warmed.size >= 2) return;
+    if(index<8)new Image().src=art(index);
     const link = document.createElement('link');
     link.rel = 'prefetch'; link.as = 'document'; link.href = urls[index].href;
     document.head.append(link); warmed.add(index);
@@ -110,6 +155,7 @@
       .to(backPlane, { scale: 1.02, xPercent: 0, duration: .46 }, .23)
       .to(frontPlane, { scale: 1, xPercent: 0, yPercent: 0, duration: .46 }, .23)
       .to(rule, { scaleX: 1, duration: .2 }, .4);
+    story(index,timeline);
   }
   function arrive(arrival) {
     phase = 'arriving';
@@ -152,7 +198,7 @@
     const found = target(event); if (!found) return;
     event.preventDefault(); warm(found.index); leave(found.index, found.url);
   });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && phase !== 'idle' && phase !== 'navigating') reset(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && phase === 'leaving') {timeline?.kill(); navigate()} else if (event.key === 'Escape' && phase === 'arriving') reset(); });
   reduce.addEventListener('change', () => { if (reduce.matches) { const destination = pending; reset(); if (destination) location.assign(destination.url.href); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (phase === 'leaving') navigate(); else if (phase === 'arriving') reset(); } });
   addEventListener('pageshow', event => { if (event.persisted) reset(); });
