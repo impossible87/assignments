@@ -21,19 +21,24 @@
  <div class="actions"><button data-act="trial">试用独立示例</button><button data-act="restore">回到存档</button><button data-act="clear">清空助手档案</button></div></details>
  <details class="bridge"><summary>导出本地项目与回放记录</summary>
  <p>基础练习　下载并解压项目，使用 Python 3.10 或更高版本执行 <code>python lab.py</code>。打开 tasks.csv，把 T01 改为已完成再跑一次。选择生成的 result.json，比较输入和返回结果。</p>
- <div class="actions"><button class="primary" data-act="export">下载当前实验 .zip</button><label class="pick-file">导入记录<input type="file" accept=".json,.jsonl,.md"></label></div>
+ <div class="actions"><button class="primary" data-act="export">下载当前实验 .zip</button><a href="#trace-replay">前往导入 ↓</a></div>
  <small class="download-status" role="status"></small><small>只在本页读取，最多 4 MB。请先移除密钥、私人对话和文件内容。导入不改存档。</small>
  <details><summary>进阶练习　用真实 Agent 验证</summary>
  <p>在独立练习目录配置好客户端与模型，再让助手「只读当前目录的 tasks.csv，查询 T01，给出依据」。调用可能产生费用。这里的权限开关只约束模拟查询和离线脚本，不会改变客户端的授权。</p>
- <p>Hermes　按<a href="../2026-09-15-hermes-agent/">卷二</a>完成安装后，在解压目录打开 <code>hermes</code> 并提交上面的问题。退出后用 <code>hermes sessions list</code> 核对会话编号。替换下行的 SESSION_ID，导入脱敏后的 JSONL。</p>
- <pre><code>hermes sessions export --format jsonl --session-id SESSION_ID ./run.jsonl</code></pre>
+ <p>Hermes　按<a href="../2026-09-15-hermes-agent/">卷二</a>完成安装后，在解压目录运行 <code>hermes</code> 并提交上面的问题。退出后用 <code>hermes sessions list</code> 核对编号。如果使用命名配置，请在同一配置下查询并导出。</p>
+ <div class="cli-builder" id="hermes-export">
+ <label>会话编号<input placeholder="SESSION_ID" autocomplete="off" spellcheck="false" data-session maxlength="128"></label>
+ <label>配置名称（选填）<input placeholder="默认配置留空" autocomplete="off" spellcheck="false" data-profile maxlength="64"></label>
+ <pre><code class="cli-command"></code></pre>
+ <div class="actions"><button type="button" class="copy-cli">复制导出命令</button><small role="status"></small></div></div>
+ <p>在练习目录运行命令，核对生成的 run.jsonl 后导入。Windows 提示路径过长时，保留原 Hermes 安装和配置，切到短路径的练习目录再导出。不要把 HERMES_HOME 改为练习目录。若找不到会话，先核对配置名称与会话编号。</p>
  <p>Claude Code　按<a href="https://thevibeworks.github.io/cctrace/" target="_blank" rel="noopener">cctrace 项目说明</a>在专用测试会话记录同一问题。确认目标会话后将 SESSION_ID 替换为对应编号，导出 Markdown 摘要。</p>
  <pre><code>cctrace export SESSION_ID --out run.md</code></pre>
  <p>查看工具参数里是否出现目标文件，核实返回值是否包含 T01。只有模型的文字回答时，无法判定它查过表。摘要可能截短，完整内容请在原工具中核对。</p></details>
  </details>
  <section id="trace-replay" class="trace-panel" aria-label="调用回放">
- <div class="library-line"><h4>调用回放</h4><small>示例使用合成任务</small></div>
- <div class="actions"><button data-example="cctrace.md">cctrace · 失败后重试</button><button data-example="hermes.jsonl">Hermes · 查询成功</button></div>
+ <div class="library-line"><h4>调用回放</h4><a class="jump-cli" href="#hermes-export">生成 Hermes 导出命令 ↗</a></div>
+ <label class="pick-file">选择或拖入记录　<small>JSONL　/　Markdown　/　JSON　 ·　 上限 4 MB</small><input aria-label="导入本地记录" type="file" accept=".json,.jsonl,.md"></label><div class="actions"><button data-example="cctrace.md">cctrace · 失败后重试</button><button data-example="hermes.jsonl">Hermes · 查询与重试</button></div>
  <div class="replay" aria-live="polite"></div></section>`;
  const $=q=>panel.querySelector(q);
  const safe=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -83,7 +88,7 @@
    const act=e.target.dataset.act;
    if(!act)return;
    if(['clear','trial','restore'].includes(act)){
-     $('.replay').replaceChildren();
+     latest++;$('.replay').replaceChildren();
      $('.download-status').textContent='';
      panel.querySelectorAll('[data-example]').forEach(b=>b.setAttribute('aria-pressed','false'));
    }
@@ -167,7 +172,37 @@ print(*result["steps"], sep=chr(10))
    $('.download-status').textContent='已导出 '+id+'。保留最近 10 份导出快照。';
  }
  const view=$('.replay');
- const examples={"hermes.jsonl": "{\"messages\": [{\"role\": \"user\", \"content\": \"Check T01 in tasks.csv\"}, {\"role\": \"assistant\", \"tool_calls\": [{\"id\": \"c1\", \"type\": \"function\", \"function\": {\"name\": \"read_file\", \"arguments\": \"{\\\"path\\\":\\\"tasks.csv\\\"}\"}}]}, {\"role\": \"tool\", \"content\": \"T01 done\", \"tool_call_id\": \"c1\"}, {\"role\": \"assistant\", \"content\": \"T01 is complete.\"}]}", "cctrace.md": "# session example-only\n\natlas-demo · claude · 2026-05-28 20:26:46 - 20:26:58 UTC\n3 requests · in 0 · out 0\n\n## chat · 4 turns · atlas-example\n\n### turn 01 · 20:26:46\n\n> 核对 tasks.csv 中的 T01，找不到时重新确认文件名。\n\n- Read(task.csv) -> [err] 找不到文件\n\n- Read(tasks.csv) -> T01 核对预算 已完成\n\nT01 已完成。\n"};
+ let latest=0;
+ const examples={"hermes.jsonl": "{\"messages\": [{\"role\": \"user\", \"content\": \"请读取 tasks.csv 核对 T01\"}, {\"role\": \"assistant\", \"tool_calls\": [{\"id\": \"c1\", \"type\": \"function\", \"function\": {\"name\": \"read_file\", \"arguments\": \"{\\\"path\\\": \\\"task.csv\\\"}\"}}]}, {\"role\": \"tool\", \"content\": \"找不到文件\", \"tool_call_id\": \"c1\"}, {\"role\": \"assistant\", \"tool_calls\": [{\"id\": \"c2\", \"type\": \"function\", \"function\": {\"name\": \"read_file\", \"arguments\": \"{\\\"path\\\": \\\"tasks.csv\\\"}\"}}]}, {\"role\": \"tool\", \"content\": \"T01 已完成\", \"tool_call_id\": \"c2\"}, {\"role\": \"assistant\", \"content\": \"T01 已完成\"}]}", "cctrace.md": "# session example-only\n\natlas-demo · claude · 2026-05-28 20:26:46 - 20:26:58 UTC\n3 requests · in 0 · out 0\n\n## chat · 4 turns · atlas-example\n\n### turn 01 · 20:26:46\n\n> 核对 tasks.csv 中的 T01，找不到时重新确认文件名。\n\n- Read(task.csv) -> [err] 找不到文件\n\n- Read(tasks.csv) -> T01 核对预算 已完成\n\nT01 已完成。\n"};
+ function openExport(){
+   if(location.hash!=='#hermes-export')return;
+   $('.bridge').open=true;
+   $('.bridge details').open=true;
+   requestAnimationFrame(()=>$('.cli-builder').scrollIntoView({block:'center'}));
+ }
+ addEventListener('hashchange',openExport);
+ $('.jump-cli').addEventListener('click',()=>{
+   $('.bridge').open=true;
+   $('.bridge details').open=true;
+   $('[data-session]').focus({preventScroll:true});
+ });
+ openExport();
+ const session=$('[data-session]'),profile=$('[data-profile]'),command=$('.cli-command'),copy=$('.copy-cli');
+ const feedback=$('.cli-builder small');
+ function buildCommand(){
+   const id=session.value.trim(),name=profile.value.trim();
+   const valid=v=>/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(v);
+   const invalid=(id&&!valid(id))||(name&&!valid(name));
+   feedback.textContent=invalid?'请使用字母或数字开头的编号，仅允许字母、数字、点、短横线和下划线。':id?'':'输入会话编号后即可复制。';
+   command.textContent=invalid?'请检查输入':'hermes '+(name?'--profile '+name+' ':'')+'sessions export --format jsonl --redact --session-id '+(id||'SESSION_ID')+' ./run.jsonl';
+   copy.disabled=!!invalid||!id;
+ }
+ session.oninput=profile.oninput=buildCommand;
+ buildCommand();
+ copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(command.textContent);feedback.textContent='命令已复制，在练习目录运行。'}
+   catch{const r=document.createRange();r.selectNodeContents(command);const selection=getSelection();selection.removeAllRanges();selection.addRange(r);feedback.textContent='已选中命令，请手动复制。'}
+ };
  function readRecord(name,raw){
    const steps=[];
    if(/\.json$/i.test(name)){
@@ -175,14 +210,14 @@ print(*result["steps"], sep=chr(10))
      if(record.schema!==1||record.source!=='python'||typeof record.answer!=='string'||typeof record.id!=='string'||!Array.isArray(record.steps)||!record.steps.every(s=>typeof s==='string'))throw Error();
      const src=data.snapshots.find(x=>x.id===record.id);
      const expected=src?.allowed?src.status:'无权限';
-     return ['离线 Python',src?'导出时预期「'+expected+'」 → 本地「'+record.answer+'」'+(expected===record.answer?' · 一致':' · 结果不同，请检查任务表与权限'):'未找到原快照，仅展示本地结果',record.steps];
+     return ['离线 Python',src?'导出时预期「'+expected+'」 → 本地「'+record.answer+'」'+(expected===record.answer?' · 一致':' · 结果不同，请检查任务表与权限'):'未找到原快照，仅展示本地结果',record.steps.map((request,i)=>({at:'步骤 '+(i+1),request,response:''}))];
    }
    if(/\.md$/i.test(name)){
      let turn='';
      raw.split(/\r?\n/).forEach((line,i)=>{
        if(/^### turn \d+/.test(line))turn=line.slice(4,32);
        const m=line.match(/^- ([^(]{1,80})\((.*?)\)(?: -> (.*))?$/);
-       if(turn&&m)steps.push('行 '+(i+1)+' · '+turn+' · '+m[1]+'('+m[2]+') → '+(m[3]||'缺少结果'));
+       if(turn&&m)steps.push({at:'行 '+(i+1)+' · '+turn,request:m[1]+'('+m[2]+')',response:m[3]||'缺少结果'});
      });
      if(!turn)throw Error();
      return ['Claude Code · cctrace','Markdown 摘要可能截短，请按行号回到原文核实。',steps];
@@ -204,7 +239,7 @@ print(*result["steps"], sep=chr(10))
          if(typeof args==='string')try{args=JSON.parse(args)}catch{}
          const preview=x=>(typeof x==='string'?x:JSON.stringify(x)).slice(0,320);
          const value=results.get(call.id);
-         steps.push('记录 '+(i+1)+' · 消息 '+(j+1)+' · '+(tool.name||'未知工具')+' '+preview(args)+' → '+(value==null?'缺少结果':preview(value)));
+         steps.push({at:'记录 '+(i+1)+' · 消息 '+(j+1)+' · '+(call.id||'无编号'),request:(tool.name||'未知工具')+' '+preview(args),response:value==null?'缺少结果':preview(value)});
        }
      });
    });
@@ -222,15 +257,15 @@ print(*result["steps"], sep=chr(10))
    }
    if(!steps.length){view.append('缺少可识别的工具记录，无法判断是否调用。');return}
    let i=0;
-   view.insertAdjacentHTML('beforeend','<div class="trace-track"></div><div class="trace-step"></div><div class="actions"><button class="prev">上一步</button><span class="counter"></span><button class="next">下一步</button></div><small class="description"></small>');
+   view.insertAdjacentHTML('beforeend','<div class="trace-track" role="group" aria-label="回放步骤，使用左右方向键切换"></div><div class="trace-step"></div><div class="actions"><button class="prev">上一步</button><span class="counter"></span><button class="next">下一步</button></div><small class="description"></small>');
    const track=view.querySelector('.trace-track'),content=view.querySelector('.trace-step');
    const prev=view.querySelector('.prev'),next=view.querySelector('.next');
    view.querySelector('.description').textContent=desc;
    function display(){
      view.querySelector('.counter').textContent=(i+1)+' / '+steps.length;
      prev.disabled=i===0;next.disabled=i===steps.length-1;
-     const [request,...parts]=steps[i].split(' → '),response=parts.join(' → ');
-     const failed=response.startsWith('[err]'),missing=response==='缺少结果';
+     const {request,response,at}=steps[i];
+     const failed=response.startsWith('[err]')||response==='找不到文件',missing=response==='缺少结果';
      track.replaceChildren();
      const first=Math.max(0,Math.min(i-3,steps.length-7));
      for(let k=first;k<Math.min(steps.length,first+7);k++){
@@ -241,29 +276,56 @@ print(*result["steps"], sep=chr(10))
        b.onclick=()=>{i=k;display();track.querySelector('[aria-current]').focus({preventScroll:true})};
        track.append(b);
      }
-     content.innerHTML='<div class="trace-label">'+(offline?'离线步骤':failed?'工具报错':missing?'缺少结果':'工具返回')+'</div><pre></pre>';
-     content.querySelector('pre').textContent=request.slice(0,1000);
-     if(response)content.insertAdjacentHTML('beforeend','<div class="trace-answer">'+safe(response.slice(0,1000))+'</div>');
+     const status=offline?'离线步骤':failed?'调用失败':missing?'缺少结果':'工具返回';
+     content.dataset.status=failed?'error':'normal';
+     content.innerHTML='<div class="trace-label"><b>'+status+'</b><span>'+safe(at)+'</span></div><div class="trace-flow"><div><small>'+(offline?'执行记录':'请求')+'</small><pre></pre></div></div>';
+     const code=content.querySelector('pre'),current=request.slice(0,1000);
+     code.textContent=current;
+     if(i&&!offline){
+       const before=steps[i-1].request.slice(0,1000);
+       let l=0,r=0;
+       while(l<current.length&&before[l]===current[l])l++;
+       while(r<Math.min(current.length,before.length)-l&&current.at(-1-r)===before.at(-1-r))r++;
+       if(before!==current){
+         const old=before.slice(l,before.length-r);
+         if(old)content.querySelector('.trace-flow').insertAdjacentHTML('afterend','<small>上一步的不同部分　<del>'+safe(old)+'</del></small>');
+       }
+       if(l+r<current.length){
+         code.innerHTML=safe(current.slice(0,l))+'<mark>'+safe(current.slice(l,current.length-r))+'</mark>'+safe(current.slice(current.length-r));
+       }
+     }
+     if(!offline)content.querySelector('.trace-flow').insertAdjacentHTML('beforeend','<div><small>结果</small><div class="trace-answer">'+safe(response.slice(0,1000))+'</div></div>');
      if(example){
-       const hint=name==='hermes.jsonl'?'对照调用编号 c1，确认返回值来自 read_file，而非助手最后一句回答。':i===0?'第一次读的是 task.csv。文件不存在，不能据此断言 T01 不存在。下一步看看路径改了哪里。':'第二次换成了 tasks.csv。多出的 s 改变了查询对象，返回内容也明确包含任务编号和状态。';
+       const hint=i===0?'第一次读的是 task.csv。文件不存在，不能据此断言 T01 不存在。下一步看看路径改了哪里。':'第二次换成了 tasks.csv。多出的 s 改变了查询对象，返回内容也明确包含任务编号和状态。';
        content.insertAdjacentHTML('beforeend','<p>'+hint+'</p>');
      }
      if(!matchMedia('(prefers-reduced-motion:reduce)').matches)content.animate([{opacity:.65,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:180});
    }
+   track.onkeydown=e=>{
+     if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
+     e.preventDefault();
+     i=e.key==='Home'?0:e.key==='End'?steps.length-1:Math.max(0,Math.min(steps.length-1,i+(e.key==='ArrowRight'?1:-1)));
+     display();track.querySelector('[aria-current]').focus({preventScroll:true});
+   };
    prev.onclick=()=>{if(i>0){i--;display()}};
    next.onclick=()=>{if(i<steps.length-1){i++;display()}};
    display();
  }
- panel.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>replay(b.dataset.example,examples[b.dataset.example],true));
+ panel.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{latest++;replay(b.dataset.example,examples[b.dataset.example],true)});
  if(volume===6||location.hash==='#trace-replay')replay('cctrace.md',examples['cctrace.md'],true);
- $('.pick-file input').onchange=async e=>{
-   const file=e.target.files[0];if(!file)return;
-   e.target.value='';
+ const drop=$('.pick-file');
+ drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+ drop.ondragleave=()=>drop.classList.remove('over');
+ drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');loadFile(e.dataTransfer.files[0])};
+ $('.pick-file input').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''};
+ async function loadFile(file){
+   if(!file)return;
+   const job=++latest;
    panel.querySelectorAll('[data-example]').forEach(b=>b.setAttribute('aria-pressed','false'));
    try{
      if(file.size>4194304)view.textContent='文件超过 4 MB，请只导出单次练习。';
-     else replay(file.name,await file.text());
-   }catch{view.textContent='无法识别该记录。请选择本项目 result.json、Hermes JSONL 或 cctrace 导出的 Markdown。'}
+     else {const text=await file.text();if(job!==latest)return;replay(file.name,text)}
+   }catch{if(job!==latest)return;view.textContent='无法识别该记录。请选择本项目 result.json、Hermes JSONL 或 cctrace 导出的 Markdown。'}
    view.scrollIntoView({block:'center'});
  };
 })();
