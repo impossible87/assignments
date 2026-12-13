@@ -42,7 +42,7 @@
    timer=setTimeout(()=>{
      if(window.AtlasTurn?.snapshot().phase!=='idle'||document.hidden)return;
      frame.append(movie);
-     movie.src=new URL('motion-'+(i+1)+'.mp4',picture.src).href;
+     const src=new URL('motion-'+(i+1)+'.mp4',picture.src).href; if(movie.src!==src)movie.src=src;else if(movie.currentTime>0)movie.currentTime=0;
      movie.play().then(()=>{if(stamp===revision)movie.style.opacity=1}).catch(()=>{if(stamp===revision)stop()});
      movie.onended=()=>{if(stamp===revision)stop()};
    },320);

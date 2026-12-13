@@ -68,7 +68,7 @@
   let playing=-1;
   const clip=i=>new URL('motion-'+(i+1)+'.mp4',fallback).href;
   function prime(i){
-    if(i>=8||i<0||navigator.connection?.saveData||movie.src===clip(i))return;
+    if(movie.parentElement!==backPlane||i>=8||i<0||navigator.connection?.saveData||movie.src===clip(i))return;
     movie.src=clip(i);
   }
   function draw(i){

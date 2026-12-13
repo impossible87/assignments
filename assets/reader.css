@@ -111,3 +111,17 @@ html .atlas-home #catalog .topic .gallery-landscape{height:auto;aspect-ratio:1.7
 #shared-lab .exercise label{display:inline-block;max-width:100%;margin:5px 0}
 #shared-lab .exercise label:has(.wide){display:block}
 #shared-lab .exercise label .wide{display:block;margin-top:6px}
+
+.trace-panel{margin-top:22px;border-top:1px solid var(--c-line-strong);padding-top:20px}
+#shared-lab .trace-panel h4{margin:0;font:600 21px/1.4 var(--font-serif)}
+#shared-lab .trace-panel button[aria-pressed=true],#shared-lab .trace-track button[aria-current]{color:var(--paper);background:var(--forest)}
+.trace-track{display:flex;gap:4px;margin:14px 0}
+.record .trace-track button{font:500 14px/1.6 var(--font-mono);padding:6px 1px;border:none;border-radius:0;flex:1;min-width:0}
+.trace-step{padding:16px 20px;background:var(--c-bg);border-left:3px solid var(--c-accent)}
+.trace-label{font:500 14px/1.5 var(--font-body);color:var(--c-accent)}
+#shared-lab .trace-step pre{font:15px/1.7 var(--font-mono);background:none;color:var(--c-ink);margin:9px 0;border:none;padding:0}
+.trace-answer{font:500 16px/1.7 var(--font-body);border-top:1px solid var(--c-line);padding-top:12px}
+.record .replay .actions{justify-content:space-between;font:14px var(--font-mono)}
+@media(max-width:550px){.trace-step{padding:12px}.trace-panel [data-example]{width:100%}}
+
+#trace-replay{scroll-margin-top:146px}
