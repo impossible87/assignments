@@ -42,3 +42,97 @@
    scope.onchange=render;ui.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{prefs[scope.value]=['降序','升序',null][i];render()});render();
  }
 })();
+
+(() => {
+  const menu = document.querySelector('.atlas-topic-menu nav');
+  const tools = document.querySelector('.atlas-tools-content');
+  const side = document.querySelector('.atlas-sidebar');
+  if (!menu || !tools || !side) return;
+  const asset = new URL('.',document.currentScript.src);
+  const names=['昆仑观星台','山海驿道','千里山水卷','文人书斋','天机星阵','云海渡口','天工简阁','山中藏书阁'];
+  const links=[...menu.querySelectorAll('a')];
+  const index=links.findIndex(a=>a.hasAttribute('aria-current'));
+  const icon=(d)=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="'+d+'"/></svg>';
+  const art=i=>new URL('volume-'+(i+1)+'.webp',asset).href;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const replay=document.createElement('button');
+  replay.type='button';
+  replay.dataset.sceneReplay='';
+  replay.innerHTML=icon('M4 10a8 8 0 1 1 2 8M4 4v6h6M11 9l5 3-5 3Z')+'重播本卷动画';
+  replay.onclick=()=>{tools.closest('details').open=false};
+  tools.append(replay);
+  const theme=tools.querySelector('#theme-toggle');
+  if(theme){
+    theme.innerHTML=icon('M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z')+'<span>深色阅读</span><i></i>';
+    theme.classList.add('book-switch');
+  }
+  const source=tools.querySelector('a');
+  if(source)source.insertAdjacentHTML('afterbegin',icon('M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14'));
+  const pop=menu.closest('details');
+  for(const panel of [menu,tools]){
+    const detail=panel.closest('details');
+    detail.querySelector('summary').innerHTML=(panel===menu?'切换专题':'页面工具')+icon('M6 9l6 6 6-6');
+    detail.addEventListener('toggle',()=>{
+      if(!detail.open||reduce.matches)return;
+      panel.animate([{opacity:0,transform:'translateY(-7px)'},{opacity:1,transform:'none'}],{duration:210,easing:'ease-out'});
+      if(panel===menu)links.forEach((a,i)=>a.animate([{opacity:0,transform:'translateX(-8px)'},{opacity:1,transform:'none'}],{duration:200,delay:i*24,fill:'backwards'}));
+    });
+  }
+  const preview=document.createElement('div');
+  preview.className='book-preview';
+  preview.innerHTML='<img alt=""><span></span>';
+  menu.prepend(preview);
+  let last=-1;
+  function choose(i){
+    if(last===i||!names[i])return;
+    last=i;
+    const img=preview.firstChild;
+    img.src=art(i);
+    preview.lastChild.textContent=names[i];
+    if(!reduce.matches)img.animate([{transform:'scale(1.085)',opacity:.66},{transform:'scale(1)',opacity:1}],{duration:420,easing:'ease-out'});
+  }
+  links.forEach((a,i)=>{
+    a.addEventListener('pointerenter',()=>choose(i));
+    a.addEventListener('focus',()=>choose(i));
+  });
+  pop.addEventListener('toggle',()=>{if(pop.open)choose(Math.max(0,index))});
+  menu.onpointerleave=()=>choose(Math.max(0,index));
+  const head=side.querySelector('.atlas-index-heading');
+  if(index>=0){
+    const cover=document.createElement('button');
+    cover.className='chapter-print';
+    cover.type='button';
+    cover.dataset.sceneReplay='';
+    cover.setAttribute('aria-label','重播本卷动画 · '+names[index]);
+    cover.innerHTML='<img alt="" src="'+art(index)+'"><span>'+names[index]+'</span>'+icon('M8 5l11 7-11 7Z');
+    head.before(cover);
+  }
+  const search=side.querySelector('.atlas-index-search');
+  search.insertAdjacentHTML('afterbegin',icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6'));
+  search.querySelector('input').placeholder='查找章节';
+  const bar=document.createElement('div');
+  bar.className='book-progress';
+  head.after(bar);
+  const marker=document.createElement('div');
+  marker.className='book-marker';
+  const list=side.querySelector('nav');
+  list.prepend(marker);
+  function move(){
+    const link=list.querySelector('a[aria-current="location"]');
+    marker.hidden=!link?.offsetHeight;
+    if(marker.hidden)return;
+    marker.style.height=link.offsetHeight+'px';
+    marker.style.transform='translateY('+(link.getBoundingClientRect().top-list.getBoundingClientRect().top+list.scrollTop)+'px)';
+  }
+  new MutationObserver(move).observe(list,{subtree:true,attributes:true,attributeFilter:['aria-current','open']});
+  new ResizeObserver(move).observe(list);
+  search.addEventListener('input',()=>requestAnimationFrame(move));
+  let queued=false;
+  function progress(){
+    queued=false;
+    bar.style.setProperty('--progress',Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))));
+  }
+  addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(progress)}},{passive:true});
+  addEventListener('resize',progress);
+  progress();move();
+})();
