@@ -170,3 +170,13 @@ html .atlas-home #catalog .topic .gallery-landscape{height:auto;aspect-ratio:1.7
 }
 #shared-lab .cli-command{display:block;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;font:14px/1.75 var(--font-mono);text-align:left}
 #shared-lab .bridge p{text-align:start!important;text-wrap:pretty}
+.atlas-home .gallery-view{display:flex;border:1px solid var(--c-line-strong);padding:3px;margin-right:auto;border-radius:5px}
+.atlas-home .gallery-view button{border:none;background:transparent;color:var(--c-muted);font:500 14px/1.5 var(--font-body);padding:8px 16px;cursor:pointer;border-radius:3px}
+.atlas-home .gallery-view button[aria-pressed=true]{color:var(--paper);background:var(--forest)}
+@media(max-width:690px){
+ .atlas-home .section-heading{grid-template-columns:1fr auto;align-items:center}
+ .atlas-home .section-heading #catalog-title{font-size:21px;letter-spacing:.01em;gap:6px}
+ .atlas-home .gallery-view button{padding:7px 9px;font-size:13px}
+ .atlas-home .shelves{grid-column:1/-1}
+}
+@media(max-width:360px){.atlas-home .section-heading{grid-template-columns:1fr}}

@@ -30,7 +30,7 @@
      pane.querySelector('.folio-meta span').textContent='卷'+'一二三四五六七八'[i]+'　/　'+book.querySelector('strong').textContent;
      pane.querySelector('h1').textContent=questions[i][0];
      pane.querySelector('p').textContent=questions[i][1];
-     pane.querySelector('#enter').href=book.href;
+     pane.querySelector('#enter').href=links[i].href;
      const next=new Image();next.src=book.querySelector('img').src;
      next.decode().then(()=>{
        if(active!==i)return;
@@ -42,7 +42,7 @@
    timer=setTimeout(()=>{
      if(window.AtlasTurn?.snapshot().phase!=='idle'||document.hidden)return;
      frame.append(movie);
-     const src=new URL('motion-'+(i+1)+'.mp4',picture.src).href; if(movie.src!==src)movie.src=src;else if(movie.currentTime>0)movie.currentTime=0;
+     const src=new URL('motion-'+(i+1)+'.mp4?v=261214a',picture.src).href; if(movie.src!==src)movie.src=src;else if(movie.currentTime>0)movie.currentTime=0;
      movie.play().then(()=>{if(stamp===revision)movie.style.opacity=1}).catch(()=>{if(stamp===revision)stop()});
      movie.onended=()=>{if(stamp===revision)stop()};
    },320);
@@ -58,6 +58,19 @@
    book.onfocus=()=>pick(i,true,frame);
    book.onblur=stop;
  });
+ const views=[...document.querySelectorAll('.gallery-view button')];
+ const subtitles=books.map(b=>b.querySelector('small').textContent);
+ const labs=['测算两种方案的成本交点','回读文件并找出错误','推算多次读写的缓存收益','审核排期变更单','比较缩放前后的注意力','模拟超时重试与去重','测量触发精确率和召回率','筛选过期与跨项目的记忆'];
+ function switchView(lab){
+   views.forEach((b,i)=>b.setAttribute('aria-pressed',Boolean(i)===lab));
+   books.forEach((book,i)=>{
+     book.hash=lab?'deep-dive':'';
+     book.querySelector('small').textContent=(lab?labs:subtitles)[i];
+   });
+   try{sessionStorage.setItem('atlas:lab-view',lab?'yes':'no')}catch{}
+ }
+ views.forEach((el,i)=>el.onclick=()=>switchView(Boolean(i)));
+ try{switchView(sessionStorage.getItem('atlas:lab-view')==='yes')}catch{}
  const filters=[...document.querySelectorAll('.shelves button')];
  function filter(n,animate){
    stop();

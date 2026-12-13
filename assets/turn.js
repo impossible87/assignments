@@ -56,7 +56,7 @@
     const prepare=()=>{if(phase==='idle'&&!reduce.matches&&movie.src==='')prime(currentIndex)};
     if(window.requestIdleCallback)requestIdleCallback(prepare,{timeout:1800});
   }
-  const art = i => new URL('volume-'+(i+1)+'.webp',fallback).href;
+  const art = i => new URL('opening-'+(i+1)+'.webp',fallback).href;
   // Keep a single active decoder. Poster and timeline never wait on the network.
   const movie=document.createElement('video');
   movie.className='atlas-living-scene';
@@ -66,7 +66,7 @@
   movie.setAttribute('aria-hidden','true');
   backPlane.append(movie);
   let playing=-1;
-  const clip=i=>new URL('motion-'+(i+1)+'.mp4',fallback).href;
+  const clip=i=>new URL('motion-'+(i+1)+'.mp4?v=261214a',fallback).href;
   function prime(i){
     if(movie.parentElement!==backPlane||i>=8||i<0||navigator.connection?.saveData||movie.src===clip(i))return;
     movie.src=clip(i);
@@ -85,7 +85,7 @@
       tl.to(stage,{opacity:0,duration:.21},.68);
       return;
     }
-    const duration=[1.54,1.8,1.36,1.48,1.6,1.86,1.48,1.54][i];
+    const duration=[1.98,2.12,1.96,2.1,2.08,2.2,2.12,2.14][i];
     tl.call(()=>{
       if(movie.src!==clip(i))return;
       if(movie.currentTime>0)movie.currentTime=0;
@@ -96,8 +96,8 @@
       }).catch(()=>{});
     },[],.29);
     // Resolve to the same paper surface on both sides of the document boundary.
-    tl.to(stage,{opacity:0,y:-9,duration:.29,ease:'power2.inOut'},duration+.09);
-    tl.to(backPlane,{scale:1.065,duration:duration-.35,ease:'sine.inOut'},.69);
+    tl.to(stage,{opacity:0,y:-9,duration:.29,ease:'power2.inOut'},duration+.19);
+    tl.to(backPlane,{scale:1.035,duration:duration-.35,ease:'sine.inOut'},.69);
   }
 
   function setDestination(index) {
@@ -138,7 +138,7 @@
   }
   function navigate() {
     skip.hidden=true;
-    if(pending?.index<8)try{localStorage.setItem('atlas:viewed:'+entries[pending.index].slug,'1')}catch{}
+    if(pending?.index<8)try{localStorage.setItem('atlas:viewed:motion-v3:'+entries[pending.index].slug,'1')}catch{}
     if (!pending) {reset();return;}
     const destination = pending;
     phase = 'navigating'; movie.pause();veil.dataset.wait='';
@@ -153,7 +153,7 @@
   document.body.append(skip);
   skip.onclick=()=>{if(phase==='leaving'){timeline.kill();navigate()}};
   function seen(i) {
-    try {return localStorage.getItem('atlas:viewed:'+entries[i].slug)==='1'} catch {return false}
+    try {return localStorage.getItem('atlas:viewed:motion-v3:'+entries[i].slug)==='1'} catch {return false}
   }
   function leave(index, url, replay=false) {
     if (phase === 'navigating') return;
@@ -212,7 +212,7 @@
   if (arrival?.version === 2 && arrival.path === location.pathname && Date.now() - arrival.time < 12000 && !reduce.matches && root.hasAttribute('data-atlas-arriving')) arrive(arrival);
   else reset();
   if(currentIndex>=0 && currentIndex<8 && !location.hash && !arrival && !reduce.matches && !seen(currentIndex) && !document.hidden){
-    try{localStorage.setItem('atlas:viewed:'+entries[currentIndex].slug,'1')}catch{}
+    try{localStorage.setItem('atlas:viewed:motion-v3:'+entries[currentIndex].slug,'1')}catch{}
     replayScene();
   }
   function replayScene(){
